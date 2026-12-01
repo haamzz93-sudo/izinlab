@@ -1,0 +1,60 @@
+# ==============================================================================
+# KONFIGURASI MEDIAMTX CCTV GEDUNG 2 (BIRU) UNS KAMPUS MADIUN
+# Proyek: MahaLab PASS (izinlab.unsmadiun.id)
+# NVR: Hikvision NVR-116MH-C (SN: NVR-116MH-C1620180410CCRRC14598021WCVU)
+# ==============================================================================
+
+# Port WebRTC (WHEP) untuk pemutar HTML5 Next.js
+webrtc: yes
+webrtcAddress: :8889
+webrtcAllowOrigin: "*"
+
+# Port RTSP internal server
+rtsp: yes
+rtspAddress: :8554
+
+# Port HLS (opsional)
+hls: yes
+hlsAddress: :8888
+
+# ==============================================================================
+# DAFTAR 6 KAMERA LAB & GEDUNG 2 (BIRU)
+# Catatan: Menggunakan Sub-Stream (/Channels/102) agar bandwidth ringan & hemat CPU
+# ==============================================================================
+paths:
+  # 1. Ruang Lab. Komputer 2 (Ruang 3 Lantai 2)
+  lab_komputer_2:
+    source: rtsp://admin:bismillah9x@36.64.78.211:5541/Streaming/Channels/102
+    sourceOnDemand: yes
+    sourceProtocol: tcp
+
+  # 2. Ruang Lab. Mikrokontroler (Ruang 4 Lantai 2)
+  lab_mikrokontroler:
+    source: rtsp://admin:bismillah9x@36.64.78.211:5542/Streaming/Channels/102
+    sourceOnDemand: yes
+    sourceProtocol: tcp
+
+  # 3. Ruang Lab. THP 2 (Ruang 2 Lantai 1)
+  lab_thp_2:
+    source: rtsp://admin:bismillah9x@36.64.78.211:5543/Streaming/Channels/102
+    sourceOnDemand: yes
+    sourceProtocol: tcp
+
+  # 4. Ruang Lab. THP 3 (Ruang 1 Lantai 1)
+  lab_thp_3:
+    source: rtsp://admin:bismillah9x@36.64.78.211:5544/Streaming/Channels/102
+    sourceOnDemand: yes
+    sourceProtocol: tcp
+
+  # 5. Belakang Gedung Biru (dari Pojok Barat)
+  belakang_gedung_biru:
+    source: rtsp://admin:bismillah9x@36.64.78.211:5545/Streaming/Channels/102
+    sourceOnDemand: yes
+    sourceProtocol: tcp
+
+  # 6. Teras Lantai 2
+  teras_lantai_2:
+    source: rtsp://admin:bismillah9x@36.64.78.211:5546/Streaming/Channels/102
+    sourceOnDemand: yes
+    sourceProtocol: tcp
+
