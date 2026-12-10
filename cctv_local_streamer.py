@@ -329,6 +329,10 @@ def stream():
     cam_param = request.args.get('cam', '5542')
     cam_key = resolve_cam_key(cam_param)
 
+    with LOCKS[cam_key]:
+        if FRAME_CACHE.get(cam_key) is None:
+            return "Camera connecting...", 503
+
     def generate():
         last_sent = 0
         while True:
