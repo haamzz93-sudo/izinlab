@@ -176,6 +176,30 @@ export async function GET() {
         nvrModel: "Hikvision NVR-116MH-C",
         lokasiDetail: "Teras Lantai 2 Gedung Biru - Selasar Terbuka",
       },
+      "l1r4 lab 1 thp (lab analisis)": {
+        ada: true,
+        port: 55414,
+        ip: "36.64.78.211",
+        ipLan: "172.16.6.4",
+        rtspUrl: "rtsp://admin:bismillah9x@36.64.78.211:55414/Streaming/Channels/102",
+        streamUrl: "/api/cctv/stream?cam=55414",
+        snapshotUrl: "/api/cctv/snapshot?cam=55414",
+        channel: "Ch 102 (Sub-Stream)",
+        nvrModel: "Hikvision NVR-116MH-C",
+        lokasiDetail: "Lab. THP 1 Gedung 1 (L1R4)"
+      },
+      "l2r3 ruang kelas": {
+        ada: true,
+        port: 55421,
+        ip: "36.64.78.211",
+        ipLan: "172.16.6.22",
+        rtspUrl: "rtsp://admin:bismillah9x@36.64.78.211:55421/Streaming/Channels/102",
+        streamUrl: "/api/cctv/stream?cam=55421",
+        snapshotUrl: "/api/cctv/snapshot?cam=55421",
+        channel: "Ch 102 (Sub-Stream)",
+        nvrModel: "Hikvision NVR-116MH-C",
+        lokasiDetail: "Lantai 2 Ruang 3 Gedung 1 (L2R3)"
+      },
       "belakang gedung biru": {
         ada: true,
         port: 5545,

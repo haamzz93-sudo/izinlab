@@ -18,6 +18,66 @@ app = Flask(__name__)
 CORS(app)
 
 CAMERAS = {
+    "55428_101": {
+        "port": 55428,
+        "nama": "DVR Lantai 3 Kamera 1",
+        "room_name": "DVR Lt3 Cam 1",
+        "gedung": "Lantai 3 (DVR)",
+        "ip_lan": "172.16.6.222",
+        "rtsp": "rtsp://admin:bismillah9x@36.64.78.211:55428/Streaming/Channels/101",
+        "alt_rtsp": "rtsp://operator:bismillah9x@172.16.6.222:554/Streaming/Channels/101",
+        "active": True
+    },
+    "55428_201": {
+        "port": 55428,
+        "nama": "DVR Lantai 3 Kamera 2",
+        "room_name": "DVR Lt3 Cam 2",
+        "gedung": "Lantai 3 (DVR)",
+        "ip_lan": "172.16.6.222",
+        "rtsp": "rtsp://admin:bismillah9x@36.64.78.211:55428/Streaming/Channels/201",
+        "alt_rtsp": "rtsp://operator:bismillah9x@172.16.6.222:554/Streaming/Channels/201",
+        "active": True
+    },
+    "55428_301": {
+        "port": 55428,
+        "nama": "DVR Lantai 3 Kamera 3",
+        "room_name": "DVR Lt3 Cam 3",
+        "gedung": "Lantai 3 (DVR)",
+        "ip_lan": "172.16.6.222",
+        "rtsp": "rtsp://admin:bismillah9x@36.64.78.211:55428/Streaming/Channels/301",
+        "alt_rtsp": "rtsp://operator:bismillah9x@172.16.6.222:554/Streaming/Channels/301",
+        "active": True
+    },
+    "55428_401": {
+        "port": 55428,
+        "nama": "DVR Lantai 3 Kamera 4",
+        "room_name": "DVR Lt3 Cam 4",
+        "gedung": "Lantai 3 (DVR)",
+        "ip_lan": "172.16.6.222",
+        "rtsp": "rtsp://admin:bismillah9x@36.64.78.211:55428/Streaming/Channels/401",
+        "alt_rtsp": "rtsp://operator:bismillah9x@172.16.6.222:554/Streaming/Channels/401",
+        "active": True
+    },
+    "55428_501": {
+        "port": 55428,
+        "nama": "DVR Lantai 3 Kamera 5",
+        "room_name": "DVR Lt3 Cam 5",
+        "gedung": "Lantai 3 (DVR)",
+        "ip_lan": "172.16.6.222",
+        "rtsp": "rtsp://admin:bismillah9x@36.64.78.211:55428/Streaming/Channels/501",
+        "alt_rtsp": "rtsp://operator:bismillah9x@172.16.6.222:554/Streaming/Channels/501",
+        "active": True
+    },
+    "55428_601": {
+        "port": 55428,
+        "nama": "DVR Lantai 3 Kamera 6",
+        "room_name": "DVR Lt3 Cam 6",
+        "gedung": "Lantai 3 (DVR)",
+        "ip_lan": "172.16.6.222",
+        "rtsp": "rtsp://admin:bismillah9x@36.64.78.211:55428/Streaming/Channels/601",
+        "alt_rtsp": "rtsp://operator:bismillah9x@172.16.6.222:554/Streaming/Channels/601",
+        "active": True
+    },
     "5541": {
         "port": 5541,
         "nama": "Ruang Lab. Komputer 2 (Ruang 3 Lt. 2)",
