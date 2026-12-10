@@ -24,6 +24,16 @@ export async function GET() {
       { port: 5544, nama: "Ruang Lab. THP 3 (Ruang 1 Lt. 1)", room: "Lab 3 THP", status: "online" },
       { port: 5545, nama: "Belakang Gedung Biru (Pojok Barat)", room: "Belakang Gedung Biru", status: "online" },
       { port: 5546, nama: "Teras Lantai 2", room: "Teras Lantai 2", status: "online" },
+      { port: 55413, nama: "Lantai 2 Gedung 1", room: "Lantai 2 Gedung 1", status: "online" },
+      { port: 55414, nama: "Lab. THP 1 Gedung 1", room: "Lab. THP 1 Gedung 1", status: "online" },
+      { port: 55415, nama: "Lantai 3 Gedung 1", room: "Lantai 3 Gedung 1", status: "online" },
+      { port: 55419, nama: "Lantai 1 Gedung 1", room: "Lantai 1 Gedung 1", status: "online" },
+      { port: 55421, nama: "Lantai 2 Ruang 3", room: "Lantai 2 Ruang 3", status: "online" },
+      { port: 55423, nama: "Lantai 3 Ruang 1", room: "Ruang Kelas (L3R1)", status: "online" },
+      { port: 55424, nama: "Lantai 3 Ruang 2", room: "Ruang Kelas III (L3R2)", status: "online" },
+      { port: 55425, nama: "Lantai 1 Ruang 3", room: "Lantai 1 Ruang 3", status: "online" },
+      { port: 55426, nama: "Lantai 3 Ruang 4", room: "L3R4", status: "online" },
+      { port: 55427, nama: "Lantai 3 Ruang 3", room: "L3R3", status: "online" },
     ],
   });
 }

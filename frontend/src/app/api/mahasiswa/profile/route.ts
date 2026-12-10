@@ -87,6 +87,15 @@ export async function POST(request: Request) {
       );
     }
 
+    // Buat notifikasi pembaruan profil
+    const { createNotification } = await import("@/lib/notifications");
+    await createNotification({
+      title: "Profil Mahasiswa Diperbarui",
+      description: `Data profil Anda (Nama: ${cleanNama || cleanEmail}) telah berhasil diperbarui.`,
+      timeLabel: "Baru saja",
+      type: "info",
+    });
+
     // Ambil data terbaru hasil update
     const [updated] = await db.query<RowDataPacket[]>(
       "SELECT id, nim, nama, email, prodi, no_wa, auth_provider, avatar_url FROM mahasiswa_accounts WHERE LOWER(email) = ? LIMIT 1",

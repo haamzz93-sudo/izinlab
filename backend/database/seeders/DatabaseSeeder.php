@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class DatabaseSeeder extends Seeder
 {
@@ -15,11 +15,18 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $sqlPath = database_path('unsmadiun_izinlab.sql');
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        if (file_exists($sqlPath) && DB::getDriverName() === 'mysql') {
+            DB::unprepared(file_get_contents($sqlPath));
+            $this->command?->info('Imported unsmadiun_izinlab.sql');
+            return;
+        }
+
+        if (! file_exists($sqlPath)) {
+            $this->command?->warn('unsmadiun_izinlab.sql not found.');
+        } elseif (DB::getDriverName() !== 'mysql') {
+            $this->command?->warn('unsmadiun_izinlab.sql requires MySQL driver (current: ' . DB::getDriverName() . ').');
+        }
     }
 }

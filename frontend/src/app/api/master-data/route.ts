@@ -68,7 +68,7 @@ export async function GET() {
     );
 
     const CCTV_MAP: Record<string, any> = {
-      "lab mikrokontroller": {
+      "l2r4 lab mikrokontroller": {
         ada: true,
         port: 5542,
         ip: "36.64.78.211",
@@ -80,7 +80,7 @@ export async function GET() {
         nvrModel: "Hikvision NVR-116MH-C",
         lokasiDetail: "Ruang 4 Lantai 2 Gedung 2 (Biru)",
       },
-      "ruang lab 1": {
+      "l2r3 lab multimedia": {
         ada: true,
         port: 5541,
         ip: "36.64.78.211",
@@ -92,7 +92,7 @@ export async function GET() {
         nvrModel: "Hikvision NVR-116MH-C",
         lokasiDetail: "Ruang Lab. Komputer 2 (Ruang 3 Lantai 2 Gedung Biru)",
       },
-      "l1r4(lab thp 2)": {
+      "l1r2 lab 2 thp (lab pengembangan)": {
         ada: true,
         port: 5543,
         ip: "36.64.78.211",
@@ -104,7 +104,55 @@ export async function GET() {
         nvrModel: "Hikvision NVR-116MH-C",
         lokasiDetail: "Ruang 2 Lantai 1 Gedung 2 (Gedung Oren)",
       },
-      "lab 3 thp": {
+      "l3r1 kelas umum": {
+        ada: true,
+        port: 55423,
+        ip: "36.64.78.211",
+        ipLan: "172.16.6.27",
+        rtspUrl: "rtsp://admin:bismillah9x@36.64.78.211:55423/Streaming/Channels/102",
+        streamUrl: "/api/cctv/stream?cam=55423",
+        snapshotUrl: "/api/cctv/snapshot?cam=55423",
+        channel: "Ch 102 (Sub-Stream)",
+        nvrModel: "Hikvision NVR-116MH-C",
+        lokasiDetail: "Lantai 3 Ruang 1 Gedung 1",
+      },
+      "l3r2 kelas umum": {
+        ada: true,
+        port: 55424,
+        ip: "36.64.78.211",
+        ipLan: "172.16.6.25",
+        rtspUrl: "rtsp://admin:bismillah9x@36.64.78.211:55424/Streaming/Channels/102",
+        streamUrl: "/api/cctv/stream?cam=55424",
+        snapshotUrl: "/api/cctv/snapshot?cam=55424",
+        channel: "Ch 102 (Sub-Stream)",
+        nvrModel: "Hikvision NVR-116MH-C",
+        lokasiDetail: "Lantai 3 Ruang 2 Gedung 1",
+      },
+      "l3r3 kelas umum": {
+        ada: true,
+        port: 55427,
+        ip: "36.64.78.211",
+        ipLan: "172.16.6.24",
+        rtspUrl: "rtsp://admin:bismillah9x@36.64.78.211:55427/Streaming/Channels/102",
+        streamUrl: "/api/cctv/stream?cam=55427",
+        snapshotUrl: "/api/cctv/snapshot?cam=55427",
+        channel: "Ch 102 (Sub-Stream)",
+        nvrModel: "Hikvision NVR-116MH-C",
+        lokasiDetail: "Lantai 3 Ruang 3 Gedung 1",
+      },
+      "l3r4 kelas umum": {
+        ada: true,
+        port: 55426,
+        ip: "36.64.78.211",
+        ipLan: "172.16.6.21",
+        rtspUrl: "rtsp://admin:bismillah9x@36.64.78.211:55426/Streaming/Channels/102",
+        streamUrl: "/api/cctv/stream?cam=55426",
+        snapshotUrl: "/api/cctv/snapshot?cam=55426",
+        channel: "Ch 102 (Sub-Stream)",
+        nvrModel: "Hikvision NVR-116MH-C",
+        lokasiDetail: "Lantai 3 Ruang 4 Gedung 1",
+      },
+      "l1r1 lab 3 thp (lab produksi)": {
         ada: true,
         port: 5544,
         ip: "36.64.78.211",

@@ -91,35 +91,111 @@ export default function Header({
 
   const isSuperAdmin = currentRole === "super_admin" || currentRole === "admin";
 
-  const notifications = [
-    {
-      id: "1",
-      title: "Pengajuan Izin TA Terbaru",
-      desc: "Ilham Eka Saputra (V3924005) mengajukan permohonan akses Laboratorium Software Engineering.",
-      time: "Aktif",
-      icon: CheckCircle2,
-      iconColor: "text-emerald-500",
-      bg: "bg-emerald-50 dark:bg-emerald-950/40",
-    },
-    {
-      id: "2",
-      title: "WhatsApp Gateway Terhubung",
-      desc: "Layanan Wablas API siap mengirimkan broadcast otomatis ke WAG Satpam & Pemohon.",
-      time: "Sistem Online",
-      icon: ShieldCheck,
-      iconColor: "text-blue-500",
-      bg: "bg-blue-50 dark:bg-blue-950/40",
-    },
-    {
-      id: "3",
-      title: "Regulasi Akses Malam Hari",
-      desc: "SOP BMN: Akses hari kerja berakhir pukul 20.00 WIB (Kunci wajib kembali ke Satpam).",
-      time: "SOP Resmi",
-      icon: AlertCircle,
-      iconColor: "text-amber-500",
-      bg: "bg-amber-50 dark:bg-amber-950/40",
-    },
-  ];
+  interface NotificationItem {
+    id: string;
+    title: string;
+    desc: string;
+    time: string;
+    type: "success" | "info" | "warning";
+    is_read: boolean;
+  }
+
+  const [notifications, setNotifications] = useState<NotificationItem[]>([]);
+  const [unreadCount, setUnreadCount] = useState<number>(0);
+
+  const fetchNotifications = async () => {
+    try {
+      const res = await fetch("/api/notifications", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (Array.isArray(data.notifications)) {
+        setNotifications(data.notifications);
+        setUnreadCount(Number(data.unreadCount ?? 0));
+      }
+    } catch {
+      // Abaikan error jaringan sementara saat polling
+    }
+  };
+
+  useEffect(() => {
+    fetchNotifications();
+    fetch("/api/wa-reminder", { cache: "no-store" }).catch(() => {});
+    const interval = setInterval(() => {
+      fetchNotifications();
+      fetch("/api/wa-reminder", { cache: "no-store" }).catch(() => {});
+    }, 15000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const handleToggleNotif = async () => {
+    const nextOpen = !notifOpen;
+    setNotifOpen(nextOpen);
+    if (nextOpen) {
+      if (unreadCount > 0) {
+        try {
+          const res = await fetch("/api/notifications", {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ markAll: true }),
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data.notifications)) {
+              setNotifications(data.notifications);
+              setUnreadCount(Number(data.unreadCount ?? 0));
+              return;
+            }
+          }
+        } catch {
+          // Abaikan jika gagal sementara
+        }
+      }
+      fetchNotifications();
+    }
+  };
+
+  const handleMarkAsRead = async (notif: NotificationItem) => {
+    if (notif.is_read) return;
+    try {
+      const res = await fetch("/api/notifications", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: notif.id }),
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (Array.isArray(data.notifications)) {
+        setNotifications(data.notifications);
+        setUnreadCount(Number(data.unreadCount ?? 0));
+      }
+    } catch {
+      // Abaikan jika gagal sementara
+    }
+  };
+
+  const getNotifVisual = (type: NotificationItem["type"]) => {
+    switch (type) {
+      case "success":
+        return {
+          icon: CheckCircle2,
+          iconColor: "text-emerald-500",
+          bg: "bg-emerald-50 dark:bg-emerald-950/40",
+        };
+      case "warning":
+        return {
+          icon: AlertCircle,
+          iconColor: "text-amber-500",
+          bg: "bg-amber-50 dark:bg-amber-950/40",
+        };
+      case "info":
+      default:
+        return {
+          icon: ShieldCheck,
+          iconColor: "text-blue-500",
+          bg: "bg-blue-50 dark:bg-blue-950/40",
+        };
+    }
+  };
 
   return (
     <header
@@ -166,8 +242,8 @@ export default function Header({
         {/* NOTIFIKASI DROPDOWN DENGAN LIQUID GLASS */}
         <div className="relative" ref={notifRef}>
           <button
-            onClick={() => setNotifOpen(!notifOpen)}
-            className={`liquid-glass-btn p-2 rounded-xl border relative transition-all duration-300 cursor-pointer backdrop-blur-md active:scale-95 ${
+            onClick={handleToggleNotif}
+            className={`liquid-glass-btn !overflow-visible p-2 rounded-xl border relative transition-all duration-300 cursor-pointer backdrop-blur-md active:scale-95 ${
               notifOpen
                 ? "bg-white text-blue-950 border-white font-bold shadow-[0_0_16px_rgba(255,255,255,0.4)]"
                 : "bg-white/10 hover:bg-white/20 text-white border-white/25 hover:border-white/40 shadow-[0_2px_8px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.3)]"
@@ -176,9 +252,11 @@ export default function Header({
             aria-label="Buka Notifikasi"
           >
             <Bell className="size-4" />
-            <span className="absolute -top-1 -right-1 size-4 rounded-full bg-amber-400 text-slate-950 font-black text-[9px] flex items-center justify-center shadow-[0_2px_6px_rgba(245,158,11,0.5)] ring-2 ring-blue-950">
-              3
-            </span>
+            {unreadCount > 0 && (
+              <span className="absolute -top-1 -right-1 size-4 rounded-full bg-amber-400 text-slate-950 font-black text-[9px] flex items-center justify-center shadow-[0_2px_6px_rgba(245,158,11,0.5)] ring-2 ring-blue-950">
+                {unreadCount}
+              </span>
+            )}
           </button>
 
           {/* Dropdown Card Liquid Glass */}
@@ -194,20 +272,26 @@ export default function Header({
                   </span>
                 </div>
                 <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-900 dark:text-amber-300 border border-amber-400/40 backdrop-blur-xs">
-                  3 Baru
+                  {unreadCount > 0 ? `${unreadCount} Baru` : "Semua Dibaca"}
                 </span>
               </div>
 
               <div className="space-y-2 max-h-72 overflow-y-auto pr-1">
                 {notifications.map((n) => {
-                  const IconComp = n.icon;
+                  const visual = getNotifVisual(n.type);
+                  const IconComp = visual.icon;
                   return (
                     <div
                       key={n.id}
-                      className="p-3 rounded-xl border border-slate-200/70 dark:border-white/10 hover:border-blue-400/50 dark:hover:border-blue-500/50 bg-white/60 dark:bg-slate-800/60 hover:bg-white/80 dark:hover:bg-slate-800/80 backdrop-blur-md transition-all duration-200 flex gap-3 cursor-pointer shadow-xs hover:shadow-sm group"
+                      onClick={() => handleMarkAsRead(n)}
+                      className={`p-3 rounded-xl border transition-all duration-200 flex gap-3 cursor-pointer shadow-xs hover:shadow-sm group backdrop-blur-md ${
+                        n.is_read
+                          ? "border-slate-200/50 dark:border-white/5 bg-slate-50/50 dark:bg-slate-800/30 opacity-75"
+                          : "border-slate-200/70 dark:border-white/10 hover:border-blue-400/50 dark:hover:border-blue-500/50 bg-white/60 dark:bg-slate-800/60 hover:bg-white/80 dark:hover:bg-slate-800/80"
+                      }`}
                     >
-                      <div className={`size-8 rounded-xl ${n.bg} flex items-center justify-center shrink-0 border border-slate-200/60 dark:border-white/10 shadow-xs group-hover:scale-105 transition-transform`}>
-                        <IconComp className={`size-4 ${n.iconColor}`} />
+                      <div className={`size-8 rounded-xl ${visual.bg} flex items-center justify-center shrink-0 border border-slate-200/60 dark:border-white/10 shadow-xs group-hover:scale-105 transition-transform`}>
+                        <IconComp className={`size-4 ${visual.iconColor}`} />
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-1">

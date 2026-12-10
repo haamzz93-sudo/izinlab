@@ -83,6 +83,7 @@ import {
 
 
 import {
+  XCircle,
 
 
 
@@ -405,7 +406,7 @@ const DASHBOARD_CCTV_MAP: Record<string, {
   nvrModel?: string;
   lokasiDetail?: string;
 }> = {
-  "lab mikrokontroller": {
+  "l2r4 lab mikrokontroller": {
     ada: true,
     port: 5542,
     ip: "36.64.78.211",
@@ -417,7 +418,7 @@ const DASHBOARD_CCTV_MAP: Record<string, {
     nvrModel: "Hikvision NVR-116MH-C",
     lokasiDetail: "Ruang 4 Lantai 2 Gedung 2 (Biru)",
   },
-  "ruang lab 1": {
+  "l2r3 lab multimedia": {
     ada: true,
     port: 5541,
     ip: "36.64.78.211",
@@ -429,7 +430,7 @@ const DASHBOARD_CCTV_MAP: Record<string, {
     nvrModel: "Hikvision NVR-116MH-C",
     lokasiDetail: "Ruang Lab. Komputer 2 (Ruang 3 Lantai 2 Gedung Biru)",
   },
-  "l1r4(lab thp 2)": {
+  "l1r2 lab 2 thp (lab pengembangan)": {
     ada: true,
     port: 5543,
     ip: "36.64.78.211",
@@ -441,7 +442,55 @@ const DASHBOARD_CCTV_MAP: Record<string, {
     nvrModel: "Hikvision NVR-116MH-C",
     lokasiDetail: "Ruang 2 Lantai 1 Gedung 2 (Gedung Oren)",
   },
-  "lab 3 thp": {
+  "l3r1 kelas umum": {
+    ada: true,
+    port: 55423,
+    ip: "36.64.78.211",
+    ipLan: "172.16.6.27",
+    rtspUrl: "rtsp://admin:bismillah9x@36.64.78.211:55423/Streaming/Channels/102",
+    streamUrl: "/api/cctv/stream?cam=55423",
+    snapshotUrl: "/api/cctv/snapshot?cam=55423",
+    channel: "Ch 102 (Sub-Stream)",
+    nvrModel: "Hikvision NVR-116MH-C",
+    lokasiDetail: "Lantai 3 Ruang 1 Gedung 1",
+  },
+  "l3r2 kelas umum": {
+    ada: true,
+    port: 55424,
+    ip: "36.64.78.211",
+    ipLan: "172.16.6.25",
+    rtspUrl: "rtsp://admin:bismillah9x@36.64.78.211:55424/Streaming/Channels/102",
+    streamUrl: "/api/cctv/stream?cam=55424",
+    snapshotUrl: "/api/cctv/snapshot?cam=55424",
+    channel: "Ch 102 (Sub-Stream)",
+    nvrModel: "Hikvision NVR-116MH-C",
+    lokasiDetail: "Lantai 3 Ruang 2 Gedung 1",
+  },
+  "l3r3 kelas umum": {
+    ada: true,
+    port: 55427,
+    ip: "36.64.78.211",
+    ipLan: "172.16.6.24",
+    rtspUrl: "rtsp://admin:bismillah9x@36.64.78.211:55427/Streaming/Channels/102",
+    streamUrl: "/api/cctv/stream?cam=55427",
+    snapshotUrl: "/api/cctv/snapshot?cam=55427",
+    channel: "Ch 102 (Sub-Stream)",
+    nvrModel: "Hikvision NVR-116MH-C",
+    lokasiDetail: "Lantai 3 Ruang 3 Gedung 1",
+  },
+  "l3r4 kelas umum": {
+    ada: true,
+    port: 55426,
+    ip: "36.64.78.211",
+    ipLan: "172.16.6.21",
+    rtspUrl: "rtsp://admin:bismillah9x@36.64.78.211:55426/Streaming/Channels/102",
+    streamUrl: "/api/cctv/stream?cam=55426",
+    snapshotUrl: "/api/cctv/snapshot?cam=55426",
+    channel: "Ch 102 (Sub-Stream)",
+    nvrModel: "Hikvision NVR-116MH-C",
+    lokasiDetail: "Lantai 3 Ruang 4 Gedung 1",
+  },
+  "l1r1 lab 3 thp (lab produksi)": {
     ada: true,
     port: 5544,
     ip: "36.64.78.211",
@@ -2170,6 +2219,7 @@ function RuangkuDashboardContent() {
 
 
   const [selectedDetailRuang, setSelectedDetailRuang] = useState<MasterRuang | null>(null);
+  const [detailPhotoIndex, setDetailPhotoIndex] = useState(0);
 
 
 
@@ -4317,11 +4367,11 @@ function RuangkuDashboardContent() {
 
 
 
-      if (total > 20 * 60 + 45) {
+      if (total > 19 * 60 + 45) {
 
 
 
-        setFormJamMulai("20:45");
+        setFormJamMulai("19:45");
 
 
 
@@ -4417,11 +4467,11 @@ function RuangkuDashboardContent() {
 
 
 
-      if (total > 21 * 60) {
+      if (total > 20 * 60) {
 
 
 
-        setFormJamSelesai("21:00");
+        setFormJamSelesai("20:00");
 
 
 
@@ -9350,6 +9400,7 @@ Keterangan: Kunci telah diterima dan disimpan di lemari kunci Pos Satpam. Fasili
 
 
                         const isSelesai = tiket.status === "selesai";
+                    const isRejected = tiket.status === "ditolak";
 
 
 
@@ -9654,6 +9705,42 @@ Keterangan: Kunci telah diterima dan disimpan di lemari kunci Pos Satpam. Fasili
 
 
                                   <span className="text-[9px] font-bold text-slate-700 dark:text-slate-300">Satpam</span>
+
+
+
+                                </div>
+
+
+
+
+
+
+
+                                <div className="relative z-10 flex flex-col items-center gap-1">
+
+
+
+                                  <div className={`size-6 rounded-full text-[10px] font-bold flex items-center justify-center ring-4 ring-slate-50 dark:ring-slate-800 shadow-xs ${
+
+
+
+                                    isRejected ? "bg-red-600 text-white" : isSelesai ? "bg-emerald-600 text-white" : "bg-slate-200 dark:bg-slate-700 text-slate-500"
+
+
+
+                                  }`}>
+
+
+
+                                    {isRejected ? <XCircle className="size-3" /> : isSelesai ? <Check className="size-3 stroke-[3]" /> : "5"}
+
+
+
+                                  </div>
+
+
+
+                                  <span className="text-[9px] font-bold text-slate-700 dark:text-slate-300">Selesai</span>
 
 
 
@@ -10325,7 +10412,7 @@ Keterangan: Kunci telah diterima dan disimpan di lemari kunci Pos Satpam. Fasili
 
 
 
-                    Tahap 1 / 4 (25%)
+                    Tahap 1 / 5 (20%)
 
 
 
@@ -10526,6 +10613,50 @@ Keterangan: Kunci telah diterima dan disimpan di lemari kunci Pos Satpam. Fasili
 
 
                       <div className="text-[10px] text-slate-400">Ambil Kunci</div>
+
+
+
+                    </div>
+
+
+
+                  </div>
+
+
+
+
+
+
+
+                  {/* Step 5: Selesai */}
+
+
+
+                  <div className="relative z-10 flex flex-col items-center gap-1.5">
+
+
+
+                    <div className="size-8 rounded-full bg-slate-100 dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-400 flex items-center justify-center font-bold text-xs ring-4 ring-white dark:ring-slate-900">
+
+
+
+                      5
+
+
+
+                    </div>
+
+
+
+                    <div className="text-center">
+
+
+
+                      <div className="text-[11px] font-bold text-slate-700 dark:text-slate-300">Selesai</div>
+
+
+
+                      <div className="text-[10px] text-slate-400">Kunci Kembali</div>
 
 
 
@@ -13669,7 +13800,7 @@ Keterangan: Kunci telah diterima dan disimpan di lemari kunci Pos Satpam. Fasili
 
 
 
-                          max={isDateWeekend(formTgl) ? "19:30" : "20:45"}
+                          max={isDateWeekend(formTgl) ? "19:30" : "19:45"}
 
 
 
@@ -13725,7 +13856,7 @@ Keterangan: Kunci telah diterima dan disimpan di lemari kunci Pos Satpam. Fasili
 
 
 
-                          max={isDateWeekend(formTgl) ? "20:00" : "21:00"}
+                          max="20:00"
 
 
 
@@ -15406,6 +15537,7 @@ Keterangan: Kunci telah diterima dan disimpan di lemari kunci Pos Satpam. Fasili
 
 
                     const isSelesai = tiket.status === "selesai";
+                    const isRejected = tiket.status === "ditolak";
 
 
 
@@ -15601,13 +15733,13 @@ Keterangan: Kunci telah diterima dan disimpan di lemari kunci Pos Satpam. Fasili
 
 
 
-                              isApproved
+                              isRejected
 
+                                ? "bg-red-100 dark:bg-red-950/70 text-red-800 dark:text-red-300"
 
+                                : isApproved
 
                                 ? "bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300"
-
-
 
                                 : "bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300"
 
@@ -15617,7 +15749,7 @@ Keterangan: Kunci telah diterima dan disimpan di lemari kunci Pos Satpam. Fasili
 
 
 
-                              {isSelesai ? "Tuntas (100%)" : isCheckin ? "Check-In (85%)" : isApproved ? "ACC & Surat Terbit (75%)" : "Menunggu Dosen (25%)"}
+                              {isRejected ? "Ditolak (Selesai)" : isSelesai ? "Tuntas (100%)" : isCheckin ? "Check-In (85%)" : isApproved ? "ACC & Surat Terbit (75%)" : "Menunggu Dosen (25%)"}
 
 
 
@@ -15661,9 +15793,11 @@ Keterangan: Kunci telah diterima dan disimpan di lemari kunci Pos Satpam. Fasili
 
 
 
-                                  isSelesai
+                                  isRejected
 
+                                    ? "w-full bg-red-600"
 
+                                    : isSelesai
 
                                     ? "w-full bg-emerald-600"
 
@@ -15749,7 +15883,7 @@ Keterangan: Kunci telah diterima dan disimpan di lemari kunci Pos Satpam. Fasili
 
 
 
-                                isApproved ? "bg-blue-900 text-white" : "bg-amber-400 text-slate-950 ring-4 ring-amber-200 dark:ring-amber-900/50 animate-pulse"
+                                isRejected ? "bg-red-600 text-white" : isApproved ? "bg-blue-900 text-white" : "bg-amber-400 text-slate-950 ring-4 ring-amber-200 dark:ring-amber-900/50 animate-pulse"
 
 
 
@@ -15846,6 +15980,46 @@ Keterangan: Kunci telah diterima dan disimpan di lemari kunci Pos Satpam. Fasili
 
 
                               <span className="text-[9px] font-bold text-slate-700 dark:text-slate-300">Satpam</span>
+
+
+
+                            </div>
+
+
+
+
+
+
+
+                            {/* Step 5: Selesai */}
+
+
+
+                            <div className="relative z-10 flex flex-col items-center gap-1">
+
+
+
+                              <div className={`size-7 rounded-full text-[10px] font-bold flex items-center justify-center ring-4 ring-slate-50 dark:ring-slate-800 shadow-xs ${
+
+
+
+                                isRejected ? "bg-red-600 text-white" : isSelesai ? "bg-emerald-600 text-white" : "bg-slate-200 dark:bg-slate-700 text-slate-500"
+
+
+
+                              }`}>
+
+
+
+                                {isRejected ? <XCircle className="size-3.5" /> : isSelesai ? <Check className="size-3.5 stroke-[3]" /> : "5"}
+
+
+
+                              </div>
+
+
+
+                              <span className="text-[9px] font-bold text-slate-700 dark:text-slate-300">Selesai</span>
 
 
 
@@ -18849,7 +19023,7 @@ Keterangan: Kunci telah diterima dan disimpan di lemari kunci Pos Satpam. Fasili
 
 
 
-                                <h4 className="font-heading font-black text-sm text-slate-900 dark:text-white group-hover:text-blue-900 dark:group-hover:text-blue-400 transition-colors">
+                                <h4 title={ruang.nama} className="font-heading font-black text-sm text-slate-900 dark:text-white group-hover:text-blue-900 dark:group-hover:text-blue-400 transition-colors truncate">
 
 
 
@@ -21937,12 +22111,8 @@ Keterangan: Kunci telah diterima dan disimpan di lemari kunci Pos Satpam. Fasili
                         if (!target.dataset.stage) {
                           target.dataset.stage = "snapshot";
                           target.src = `/api/cctv/snapshot?cam=${port}&t=${Date.now()}`;
-                        } else if (target.dataset.stage === "snapshot") {
-                          target.dataset.stage = "disk";
-                          target.src = `/cctv/cam_${port}.jpg`;
-                        } else if (target.dataset.stage === "disk") {
-                          target.dataset.stage = "fallback";
-                          target.src = selectedDetailRuang.image || "/images/lab_komputer.jpg";
+                        } else {
+                          target.style.display = "none";
                         }
                       }}
                     />
@@ -22079,6 +22249,127 @@ Keterangan: Kunci telah diterima dan disimpan di lemari kunci Pos Satpam. Fasili
                 </div>
 
               )}
+
+                  {(() => {
+                    const ROOM_PHOTOS: Record<string, string[]> = {
+                      "L3R2 Aula Barat / Utama": [
+                        "/images/ruangan/aula-barat-utama/1.jpg",
+                        "/images/ruangan/aula-barat-utama/2.jpg",
+                        "/images/ruangan/aula-barat-utama/3.jpg",
+                      ],
+                      "L3R1 Aula Timur / TEFA": [
+                        "/images/ruangan/aula-timur-tefa/1.jpg",
+                        "/images/ruangan/aula-timur-tefa/2.jpg",
+                        "/images/ruangan/aula-timur-tefa/3.jpg",
+                      ],
+                      "L2 R2 Lab AI": [
+                        "/images/ruangan/l2-r2-lab-ai/1.jpg",
+                        "/images/ruangan/l2-r2-lab-ai/2.jpg",
+                        "/images/ruangan/l2-r2-lab-ai/3.jpg",
+                      ],
+                      "L2R4 Lab Mikrokontroller": [
+                        "/images/ruangan/l2r4-lab-mikrokontroler/1.jpg",
+                        "/images/ruangan/l2r4-lab-mikrokontroler/2.jpg",
+                        "/images/ruangan/l2r4-lab-mikrokontroler/3.jpg",
+                      ],
+                      "L2R3 Lab Multimedia": [
+                        "/images/ruangan/l2r3-lab-multimedia/1.jpg",
+                        "/images/ruangan/l2r3-lab-multimedia/2.jpg",
+                        "/images/ruangan/l2r3-lab-multimedia/3.jpg",
+                      ],
+                      "L1R1 Lab 3 THP (Lab Produksi)": [
+                        "/images/ruangan/l1r1-lab-3-thp/1.jpg",
+                        "/images/ruangan/l1r1-lab-3-thp/2.jpg",
+                        "/images/ruangan/l1r1-lab-3-thp/3.jpg",
+                      ],
+                      "L1R2 Lab 2 THP (Lab Pengembangan)": [
+                        "/images/ruangan/l1r2-lab-2-thp/1.jpg",
+                        "/images/ruangan/l1r2-lab-2-thp/2.jpg",
+                        "/images/ruangan/l1r2-lab-2-thp/3.jpg",
+                      ],
+                      "L1R4 Lab 1 THP (Lab Analisis)": [
+                        "/images/ruangan/l1r4-lab-1-thp/1.jpg",
+                        "/images/ruangan/l1r4-lab-1-thp/2.jpg",
+                        "/images/ruangan/l1r4-lab-1-thp/3.jpg",
+                      ],
+                      "L2R3 Ruang Kelas": [
+                        "/images/ruangan/l2r3-ruang-kelas/1.jpg",
+                        "/images/ruangan/l2r3-ruang-kelas/2.jpg",
+                        "/images/ruangan/l2r3-ruang-kelas/3.jpg",
+                      ],
+                      "L3R1 Kelas Umum": [
+                        "/images/ruangan/l3r1-ruang-kelas/1.jpg",
+                        "/images/ruangan/l3r1-ruang-kelas/2.jpg",
+                        "/images/ruangan/l3r1-ruang-kelas/3.jpg",
+                      ],
+                      "L3R2 Kelas Umum": [
+                        "/images/ruangan/l3r2-kelas-umum/1.jpg",
+                        "/images/ruangan/l3r2-kelas-umum/2.jpg",
+                        "/images/ruangan/l3r2-kelas-umum/3.jpg",
+                      ],
+                      "L3R3 Kelas Umum": [
+                        "/images/ruangan/l3r3-kelas-umum/1.jpg",
+                        "/images/ruangan/l3r3-kelas-umum/2.jpg",
+                        "/images/ruangan/l3r3-kelas-umum/3.jpg",
+                      ],
+                      "L3R4 Kelas Umum": [
+                        "/images/ruangan/l3r4-kelas-umum/1.jpg",
+                        "/images/ruangan/l3r4-kelas-umum/2.jpg",
+                        "/images/ruangan/l3r4-kelas-umum/3.jpg",
+                      ],
+                    };
+                    const photos = ROOM_PHOTOS[selectedDetailRuang.nama];
+                    if (!photos || photos.length === 0) return null;
+                    const currentIdx = detailPhotoIndex % photos.length;
+                    return (
+                      <div className="mt-3 space-y-2">
+                        <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-slate-200">
+                          <span>Dokumentasi Ruangan ({photos.length} Foto)</span>
+                        </div>
+                        <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-slate-200/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                          <img
+                            src={photos[currentIdx]}
+                            alt={`${selectedDetailRuang.nama} - Foto ${currentIdx + 1}`}
+                            className="w-full h-full object-contain"
+                          />
+                          <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-slate-900/75 text-white text-[11px] font-bold">
+                            {currentIdx + 1} / {photos.length}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => setDetailPhotoIndex((prev) => (prev - 1 + photos.length) % photos.length)}
+                            className="absolute left-2.5 top-1/2 -translate-y-1/2 size-8 rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-800 dark:text-white shadow-md flex items-center justify-center hover:scale-105 transition-transform cursor-pointer font-bold"
+                            aria-label="Foto sebelumnya"
+                          >
+                            &lsaquo;
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setDetailPhotoIndex((prev) => (prev + 1) % photos.length)}
+                            className="absolute right-2.5 top-1/2 -translate-y-1/2 size-8 rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-800 dark:text-white shadow-md flex items-center justify-center hover:scale-105 transition-transform cursor-pointer font-bold"
+                            aria-label="Foto berikutnya"
+                          >
+                            &rsaquo;
+                          </button>
+                        </div>
+                        <div className="flex items-center justify-center gap-1.5 pt-0.5">
+                          {photos.map((_, idx) => (
+                            <button
+                              key={idx}
+                              type="button"
+                              onClick={() => setDetailPhotoIndex(idx)}
+                              className={`h-2 rounded-full transition-all cursor-pointer ${
+                                idx === currentIdx
+                                  ? "w-4 bg-blue-700 dark:bg-cyan-400"
+                                  : "w-2 bg-slate-300 dark:bg-slate-600"
+                              }`}
+                              aria-label={`Pilih foto ${idx + 1}`}
+                            />
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })()}
 
 
 

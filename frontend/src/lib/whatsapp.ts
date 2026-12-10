@@ -277,11 +277,54 @@ export async function notifyDosenNewPermohonan(permohonan: any) {
 }
 
 // 2. Notifikasi Persetujuan (ACC Dosen) ke Mahasiswa & Broadcast ke Seluruh WAG (Satpam & Tim)
+const DEFAULT_BROADCAST_SATPAM_TEMPLATE =
+  `*[GATE PASS SATPAM UNS MADIUN] NOTIFIKASI IZIN AKSES VALID*\n\nKepada {sapaan_satpam},\nIzin Akses Resmi Telah Disetujui:\nTiket: {no_tiket}\nPenanggung Jawab: {nama_mahasiswa} ({nim})\nRuang: {nama_ruang} ({gedung})\nJam Akses: {jam}\nVerifikator: {nama_verifikator}\n\nMohon lakukan verifikasi check-in saat mahasiswa tiba di lokasi.\nAkses Verifikasi: {link_sistem}`;
+
+const DEFAULT_TOLAK_TEMPLATE =
+  `*[MahaLab UNS] PEMBERITAHUAN PENOLAKAN IZIN AKSES*\n\nYth. {nama_mahasiswa},\nPermohonan izin akses ruangan No. {no_tiket} di {nama_ruang} BELUM DAPAT DISETUJUI.\nAlasan: {alasan_penolakan}\n\nSilakan sesuaikan jadwal atau koordinasikan kembali dengan dosen pembimbing.`;
+
+async function verifyPermohonanStatusInDb(
+  permohonan: any,
+  expectedStatus: "disetujui" | "ditolak"
+): Promise<{ valid: boolean; actualStatus: string | null }> {
+  const db = getDbPool();
+  const noTiket = permohonan?.noTiket || permohonan?.no_tiket;
+  const id = permohonan?.id;
+
+  if (!id && !noTiket) {
+    return { valid: false, actualStatus: null };
+  }
+
+  const [rows] = await db.query<RowDataPacket[]>(
+    id
+      ? "SELECT status FROM permohonans WHERE id = ? LIMIT 1"
+      : "SELECT status FROM permohonans WHERE no_tiket = ? LIMIT 1",
+    [id || noTiket]
+  );
+
+  const actualStatus = rows && rows.length > 0 ? String(rows[0].status) : null;
+  return { valid: actualStatus === expectedStatus, actualStatus };
+}
+
 export async function notifyApprovalAndBroadcast(permohonan: any, verifikatorName?: string) {
+  const noTiket = permohonan.noTiket || permohonan.no_tiket;
+  const statusCheck = await verifyPermohonanStatusInDb(permohonan, "disetujui");
+  if (!statusCheck.valid) {
+    console.warn(
+      `[WA GUARD] Batal kirim notifyApprovalAndBroadcast untuk ${noTiket}: status DB='${statusCheck.actualStatus}', diharapkan='disetujui'`
+    );
+    return [{ target: "guard", aborted: true, reason: `Status DB saat ini '${statusCheck.actualStatus}'` }];
+  }
+
   const { config, templates, additionalGroups } = await getWablasConfig();
 
+  const rawSatpamTpl = templates.broadcast_satpam_pass || DEFAULT_BROADCAST_SATPAM_TEMPLATE;
+  const safeSatpamTpl =
+    /PENOLAKAN|BELUM DAPAT DISETUJUI|\{alasan_penolakan\}/i.test(rawSatpamTpl)
+      ? DEFAULT_BROADCAST_SATPAM_TEMPLATE
+      : rawSatpamTpl;
+
   const verifikator = verifikatorName || permohonan.dosenPembimbing || permohonan.verifikator || "Dosen Pembimbing";
-  const noTiket = permohonan.noTiket || permohonan.no_tiket;
   const linkSurat = `https://izinlab.unsmadiun.id/surat/${noTiket}`;
 
   const results: any[] = [];
@@ -326,7 +369,7 @@ export async function notifyApprovalAndBroadcast(permohonan: any, verifikatorNam
   }
 
   // C. Kirim Broadcast ke WAG Satpam Utama
-  const satpamMsg = renderTemplate(templates.broadcast_satpam_pass, {
+  const satpamMsg = renderTemplate(safeSatpamTpl, {
     sapaan_satpam: config.groupSatpamSapaan,
     no_tiket: noTiket,
     nama_mahasiswa: permohonan.nama,
@@ -352,7 +395,7 @@ export async function notifyApprovalAndBroadcast(permohonan: any, verifikatorNam
   for (const grp of additionalGroups) {
     if (grp.aktif && grp.groupId && grp.groupId !== config.groupSatpamId) {
       const customSapaan = grp.sapaan || `Tim ${grp.name}`;
-      const grpMsg = renderTemplate(templates.broadcast_satpam_pass, {
+      const grpMsg = renderTemplate(safeSatpamTpl, {
         sapaan_satpam: customSapaan,
         no_tiket: noTiket,
         nama_mahasiswa: permohonan.nama,
@@ -381,11 +424,25 @@ export async function notifyApprovalAndBroadcast(permohonan: any, verifikatorNam
 
 // 3. Notifikasi Penolakan Izin ke Mahasiswa
 export async function notifyRejection(permohonan: any, alasanPenolakan: string) {
-  const { templates } = await getWablasConfig();
+  const noTiket = permohonan.noTiket || permohonan.no_tiket;
+  const statusCheck = await verifyPermohonanStatusInDb(permohonan, "ditolak");
+  if (!statusCheck.valid) {
+    console.warn(
+      `[WA GUARD] Batal kirim notifyRejection untuk ${noTiket}: status DB='${statusCheck.actualStatus}', diharapkan='ditolak'`
+    );
+    return { status: false, aborted: true, reason: `Status DB saat ini '${statusCheck.actualStatus}'` };
+  }
 
-  const message = renderTemplate(templates.tolak_pinjam_ruang, {
+  const { templates } = await getWablasConfig();
+  const rawTolakTpl = templates.tolak_pinjam_ruang || DEFAULT_TOLAK_TEMPLATE;
+  const safeTolakTpl =
+    /IZIN AKSES DISETUJUI/i.test(rawTolakTpl) && !/BELUM DAPAT DISETUJUI/i.test(rawTolakTpl)
+      ? DEFAULT_TOLAK_TEMPLATE
+      : rawTolakTpl;
+
+  const message = renderTemplate(safeTolakTpl, {
     nama_mahasiswa: permohonan.nama,
-    no_tiket: permohonan.noTiket || permohonan.no_tiket,
+    no_tiket: noTiket,
     nama_ruang: permohonan.ruang,
     alasan_penolakan: alasanPenolakan || "Jadwal bertabrakan dengan agenda lain atau pemeliharaan laboratorium.",
   });
@@ -397,6 +454,41 @@ export async function notifyRejection(permohonan: any, alasanPenolakan: string) 
     role: "Mahasiswa Pemohon",
     tipeNotif: "tolak_pinjam_ruang",
   });
+}
+
+// 5. Pengingat Sisa Waktu 15 Menit ke Mahasiswa & Grup Satpam
+export async function notifyReminder15Min(permohonan: any, jamSelesai: string) {
+  const { config } = await getWablasConfig();
+  const noTiket = permohonan.noTiket || permohonan.no_tiket;
+  const results: any[] = [];
+
+  if (permohonan.noWa || permohonan.no_wa) {
+    const studentMsg = `*[MahaLab UNS] PENGINGAT SISA WAKTU 15 MENIT*\n\nYth. ${permohonan.nama} (${permohonan.nim}),\nWaktu izin akses ruangan Anda akan berakhir dalam *15 menit* lagi.\n\nNo. Tiket: ${noTiket}\nRuangan: ${permohonan.ruang} (${permohonan.gedung})\nBatas Waktu: ${jamSelesai} WIB\n\nMohon segera merapikan peralatan, mematikan lampu/AC, dan mengembalikan kunci ruangan ke Pos Satpam tepat waktu.`;
+
+    const resStudent = await sendWablasRaw({
+      phone: permohonan.noWa || permohonan.no_wa,
+      message: studentMsg,
+      penerimaNama: permohonan.nama,
+      role: "Mahasiswa Pemohon",
+      tipeNotif: "reminder_15m_mahasiswa",
+    });
+    results.push({ target: "mahasiswa", ...resStudent });
+  }
+
+  if (config.groupSatpamId) {
+    const satpamMsg = `*[MahaLab UNS] INFO SISA WAKTU 15 MENIT*\n\nKepada ${config.groupSatpamSapaan},\nPeminjaman ruangan berikut akan berakhir dalam *15 menit*:\n\nTiket: ${noTiket}\nMahasiswa: ${permohonan.nama} (${permohonan.nim})\nRuangan: ${permohonan.ruang} (${permohonan.gedung})\nSelesai: ${jamSelesai} WIB\n\nMohon bersiap untuk serah terima kunci dan proses selesai di sistem.`;
+
+    const resSatpam = await sendWablasRaw({
+      phone: config.groupSatpamId,
+      message: satpamMsg,
+      penerimaNama: config.groupSatpamName,
+      role: "WAG Satpam",
+      tipeNotif: "reminder_15m_satpam",
+    });
+    results.push({ target: "wag_satpam", ...resSatpam });
+  }
+
+  return results;
 }
 
 // 4. Notifikasi Reminder Segera Selesai (H-1 Jam & Jam Selesai Sesuai Arahan Pak Darmawan)

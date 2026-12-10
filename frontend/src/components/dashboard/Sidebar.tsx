@@ -148,6 +148,28 @@ export default function Sidebar({
 }: SidebarProps) {
   const [roleDropdownOpen, setRoleDropdownOpen] = useState(false);
   const roleDropdownRef = useRef<HTMLDivElement>(null);
+  const [unseenPendingCount, setUnseenPendingCount] = useState(0);
+
+  useEffect(() => {
+    const storageKey = "verifikasi_seen_pending_count";
+    const rawSeen = typeof window !== "undefined" ? localStorage.getItem(storageKey) : null;
+    const seen = rawSeen !== null ? Number(rawSeen) : 0;
+
+    if (activeMenu === "verifikasi") {
+      localStorage.setItem(storageKey, String(pendingCount));
+      setUnseenPendingCount(0);
+      return;
+    }
+
+    if (pendingCount > seen) {
+      setUnseenPendingCount(pendingCount - seen);
+    } else {
+      if (pendingCount < seen) {
+        localStorage.setItem(storageKey, String(pendingCount));
+      }
+      setUnseenPendingCount(0);
+    }
+  }, [pendingCount, activeMenu]);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -384,7 +406,7 @@ export default function Sidebar({
                     title="Verifikasi Dosen / Pembina"
                     label={currentRole === "pembina_hima" ? "Verifikasi Pembina" : "Verifikasi Dosen / Kalab"}
                     icon={UserCheck}
-                    badge={pendingCount > 0 ? pendingCount : undefined}
+                    badge={unseenPendingCount > 0 ? unseenPendingCount : undefined}
                     badgeColor="amber"
                     sidebarOpen={sidebarOpen}
                   />

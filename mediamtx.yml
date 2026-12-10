@@ -58,3 +58,56 @@ paths:
     sourceOnDemand: yes
     sourceProtocol: tcp
 
+  # ============================================================================
+  # DAFTAR 10 KAMERA GEDUNG 1 (HIJAU) - HANYA STATUS HIJAU (BISA)
+  # ============================================================================
+  g1_lantai_2:
+    source: rtsp://admin:bismillah9x@36.64.78.211:55413/Streaming/Channels/102
+    sourceOnDemand: yes
+    sourceProtocol: tcp
+
+  g1_lab_thp_1:
+    source: rtsp://admin:bismillah9x@36.64.78.211:55414/Streaming/Channels/102
+    sourceOnDemand: yes
+    sourceProtocol: tcp
+
+  g1_lantai_3:
+    source: rtsp://admin:bismillah9x@36.64.78.211:55415/Streaming/Channels/102
+    sourceOnDemand: yes
+    sourceProtocol: tcp
+
+  g1_lantai_1:
+    source: rtsp://admin:bismillah9x@36.64.78.211:55419/Streaming/Channels/102
+    sourceOnDemand: yes
+    sourceProtocol: tcp
+
+  g1_lantai_2_ruang_3:
+    source: rtsp://admin:bismillah9x@36.64.78.211:55421/Streaming/Channels/102
+    sourceOnDemand: yes
+    sourceProtocol: tcp
+
+  g1_lantai_3_ruang_1:
+    source: rtsp://admin:bismillah9x@36.64.78.211:55423/Streaming/Channels/102
+    sourceOnDemand: yes
+    sourceProtocol: tcp
+
+  g1_lantai_3_ruang_2:
+    source: rtsp://admin:bismillah9x@36.64.78.211:55424/Streaming/Channels/102
+    sourceOnDemand: yes
+    sourceProtocol: tcp
+
+  g1_lantai_1_ruang_3:
+    source: rtsp://admin:bismillah9x@36.64.78.211:55425/Streaming/Channels/102
+    sourceOnDemand: yes
+    sourceProtocol: tcp
+
+  g1_lantai_3_ruang_4:
+    source: rtsp://admin:bismillah9x@36.64.78.211:55426/Streaming/Channels/102
+    sourceOnDemand: yes
+    sourceProtocol: tcp
+
+  g1_lantai_3_ruang_3:
+    source: rtsp://admin:bismillah9x@36.64.78.211:55427/Streaming/Channels/102
+    sourceOnDemand: yes
+    sourceProtocol: tcp
+

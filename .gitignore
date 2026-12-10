@@ -1,8 +1,11 @@
 .env
 .env.*
+!.env.example
 node_modules/
 vendor/
+.next/
 *.zip
 *.sql
+!backend/database/unsmadiun_izinlab.sql
 *.log
 .DS_Store

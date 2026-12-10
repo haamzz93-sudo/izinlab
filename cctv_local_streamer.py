@@ -77,6 +77,106 @@ CAMERAS = {
         "rtsp": "rtsp://admin:bismillah9x@36.64.78.211:5546/Streaming/Channels/102",
         "alt_rtsp": "rtsp://operator:bismillah9x@172.16.6.14:554/Streaming/Channels/102",
         "active": True
+    },
+    "55413": {
+        "port": 55413,
+        "nama": "Lantai 2 Gedung 1",
+        "room_name": "Lantai 2 Gedung 1",
+        "gedung": "Gedung 1 (Hijau)",
+        "ip_lan": "172.16.6.3",
+        "rtsp": "rtsp://admin:bismillah9x@36.64.78.211:55413/Streaming/Channels/102",
+        "alt_rtsp": "rtsp://admin:bismillah9x@172.16.6.3:554/Streaming/Channels/102",
+        "active": True
+    },
+    "55414": {
+        "port": 55414,
+        "nama": "Lab. THP 1 Gedung 1",
+        "room_name": "Lab. THP 1 Gedung 1",
+        "gedung": "Gedung 1 (Hijau)",
+        "ip_lan": "172.16.6.4",
+        "rtsp": "rtsp://admin:bismillah9x@36.64.78.211:55414/Streaming/Channels/102",
+        "alt_rtsp": "rtsp://admin:bismillah9x@172.16.6.4:554/Streaming/Channels/102",
+        "active": True
+    },
+    "55415": {
+        "port": 55415,
+        "nama": "Lantai 3 Gedung 1",
+        "room_name": "Lantai 3 Gedung 1",
+        "gedung": "Gedung 1 (Hijau)",
+        "ip_lan": "172.16.6.23",
+        "rtsp": "rtsp://admin:bismillah9x@36.64.78.211:55415/Streaming/Channels/102",
+        "alt_rtsp": "rtsp://admin:bismillah9x@172.16.6.23:554/Streaming/Channels/102",
+        "active": True
+    },
+    "55419": {
+        "port": 55419,
+        "nama": "Lantai 1 Gedung 1",
+        "room_name": "Lantai 1 Gedung 1",
+        "gedung": "Gedung 1 (Hijau)",
+        "ip_lan": "172.16.6.2",
+        "rtsp": "rtsp://admin:bismillah9x@36.64.78.211:55419/Streaming/Channels/102",
+        "alt_rtsp": "rtsp://admin:bismillah9x@172.16.6.2:554/Streaming/Channels/102",
+        "active": True
+    },
+    "55421": {
+        "port": 55421,
+        "nama": "Lantai 2 Ruang 3",
+        "room_name": "Lantai 2 Ruang 3",
+        "gedung": "Gedung 1 (Hijau)",
+        "ip_lan": "172.16.6.22",
+        "rtsp": "rtsp://admin:bismillah9x@36.64.78.211:55421/Streaming/Channels/102",
+        "alt_rtsp": "rtsp://admin:bismillah9x@172.16.6.22:554/Streaming/Channels/102",
+        "active": True
+    },
+    "55423": {
+        "port": 55423,
+        "nama": "Lantai 3 Ruang 1",
+        "room_name": "Ruang Kelas (L3R1)",
+        "gedung": "Gedung 1 (Hijau)",
+        "ip_lan": "172.16.6.27",
+        "rtsp": "rtsp://admin:bismillah9x@36.64.78.211:55423/Streaming/Channels/102",
+        "alt_rtsp": "rtsp://admin:bismillah9x@172.16.6.27:554/Streaming/Channels/102",
+        "active": True
+    },
+    "55424": {
+        "port": 55424,
+        "nama": "Lantai 3 Ruang 2",
+        "room_name": "Ruang Kelas III (L3R2)",
+        "gedung": "Gedung 1 (Hijau)",
+        "ip_lan": "172.16.6.25",
+        "rtsp": "rtsp://admin:bismillah9x@36.64.78.211:55424/Streaming/Channels/102",
+        "alt_rtsp": "rtsp://admin:bismillah9x@172.16.6.25:554/Streaming/Channels/102",
+        "active": True
+    },
+    "55425": {
+        "port": 55425,
+        "nama": "Lantai 1 Ruang 3",
+        "room_name": "Lantai 1 Ruang 3",
+        "gedung": "Gedung 1 (Hijau)",
+        "ip_lan": "172.16.6.5",
+        "rtsp": "rtsp://admin:bismillah9x@36.64.78.211:55425/Streaming/Channels/102",
+        "alt_rtsp": "rtsp://admin:bismillah9x@172.16.6.5:554/Streaming/Channels/102",
+        "active": True
+    },
+    "55426": {
+        "port": 55426,
+        "nama": "Lantai 3 Ruang 4",
+        "room_name": "L3R4",
+        "gedung": "Gedung 1 (Hijau)",
+        "ip_lan": "172.16.6.21",
+        "rtsp": "rtsp://admin:bismillah9x@36.64.78.211:55426/Streaming/Channels/102",
+        "alt_rtsp": "rtsp://admin:bismillah9x@172.16.6.21:554/Streaming/Channels/102",
+        "active": True
+    },
+    "55427": {
+        "port": 55427,
+        "nama": "Lantai 3 Ruang 3",
+        "room_name": "L3R3",
+        "gedung": "Gedung 1 (Hijau)",
+        "ip_lan": "172.16.6.24",
+        "rtsp": "rtsp://admin:bismillah9x@36.64.78.211:55427/Streaming/Channels/102",
+        "alt_rtsp": "rtsp://admin:bismillah9x@172.16.6.24:554/Streaming/Channels/102",
+        "active": True
     }
 }
 

@@ -165,6 +165,14 @@ export async function POST(req: Request) {
       console.error("Gagal memicu kirim WA dosen:", waErr);
     }
 
+    const { createNotification } = await import("@/lib/notifications");
+    await createNotification({
+      title: "Pengajuan Izin Baru",
+      description: `${nama} (${nim}) mengajukan permohonan akses ${ruang}.`,
+      timeLabel: noTiket,
+      type: "info",
+    });
+
     return NextResponse.json({
       success: true,
       message: `Permohonan izin ${noTiket} berhasil diajukan dan disimpan di database MySQL! Notifikasi WhatsApp otomatis telah dikirimkan ke Dosen Verifikator.`,
@@ -235,6 +243,14 @@ export async function PUT(req: Request) {
           console.error("Gagal memicu WA approval:", waErr);
         }
       }
+
+      const { createNotification } = await import("@/lib/notifications");
+      await createNotification({
+        title: "Permohonan Disetujui",
+        description: `Tiket ${targetPermohonan?.no_tiket ?? whereVal} (${targetPermohonan?.ruang ?? "Ruangan"}) telah disetujui.`,
+        timeLabel: "Disetujui",
+        type: "success",
+      });
     } else if (status === "ditolak") {
       await db.query(
         `UPDATE permohonans 
