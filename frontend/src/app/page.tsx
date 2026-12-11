@@ -1781,8 +1781,13 @@ export default function LandingPage() {
 
 
   const [selectedDetailRuang, setSelectedDetailRuang] = useState<RuangItem | null>(null);
+  const [detailPhotoIndex, setDetailPhotoIndex] = useState(0);
   const [cctvMode, setCctvMode] = useState<"stream" | "snapshot">("stream");
   const [cctvSnapshotSrc, setCctvSnapshotSrc] = useState<string>("");
+
+  useEffect(() => {
+    setDetailPhotoIndex(0);
+  }, [selectedDetailRuang]);
 
   // Handler segarkan frame snapshot tanpa flickering (pre-decode in memory)
   const refreshSnapshotSeamless = () => {
@@ -8808,7 +8813,7 @@ export default function LandingPage() {
 
 
 
-                                <h4 className="font-heading font-black text-sm text-slate-950 group-hover:text-blue-950 transition-colors">
+                                <h4 title={ruang.nama} className="font-heading font-black text-sm text-slate-950 group-hover:text-blue-950 transition-colors truncate">
 
 
 
@@ -9676,7 +9681,7 @@ export default function LandingPage() {
 
 
 
-                                <h4 className="font-heading font-black text-sm text-slate-950 group-hover:text-amber-950 transition-colors">
+                                <h4 title={ruang.nama} className="font-heading font-black text-sm text-slate-950 group-hover:text-amber-950 transition-colors truncate">
 
 
 
@@ -10994,37 +10999,32 @@ export default function LandingPage() {
 
                   <div className="relative aspect-video w-full overflow-hidden bg-black">
                     <img
-                      key={`${selectedDetailRuang.id}-${cctvMode}`}
-                      src={
-                        cctvMode === "stream"
-                          ? selectedDetailRuang.cctv?.streamUrl || `/api/cctv/stream?cam=${selectedDetailRuang.cctv?.port || "5542"}`
-                          : cctvSnapshotSrc || `/api/cctv/snapshot?cam=${selectedDetailRuang.cctv?.port || "5542"}`
-                      }
+                      src={selectedDetailRuang.cctv?.streamUrl || `/api/cctv/stream?cam=${selectedDetailRuang.cctv?.port || "5542"}`}
                       alt={selectedDetailRuang.nama}
                       className="w-full h-full object-cover"
                       onError={(e) => {
+                        const target = e.currentTarget;
                         const port = selectedDetailRuang.cctv?.port || "5542";
-                        if (cctvMode === "stream") {
-                          setCctvMode("snapshot");
-                          refreshSnapshotSeamless();
+                        if (!target.dataset.stage) {
+                          target.dataset.stage = "snapshot";
+                          target.src = `/api/cctv/snapshot?cam=${port}&t=${Date.now()}`;
                         } else {
-                          const target = e.currentTarget;
-                          target.src = `/cctv/cam_${port}.jpg`;
+                          target.style.display = "none";
                         }
                       }}
                     />
 
                     {/* Subtle Scanline Lines */}
                     <div 
-                      className="absolute inset-0 pointer-events-none opacity-10"
+                      className="absolute inset-0 pointer-events-none opacity-15"
                       style={{
                         backgroundImage: "repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 0, 0, 0.4) 2px, rgba(0, 0, 0, 0.4) 4px)"
                       }}
                     />
 
-                    {/* Top HUD: Camera Name, Live Timestamp, & Refresh Button */}
+                    {/* Top HUD: Camera Name & Live Timestamp */}
                     <div className="absolute top-3 left-3 right-3 flex items-center justify-between text-xs font-mono select-none z-10">
-                      <div className="flex items-center gap-2 bg-black/85 backdrop-blur-xs px-2.5 py-1 rounded-lg border border-slate-700/80 shadow-md">
+                      <div className="flex items-center gap-2 bg-black/80 backdrop-blur-xs px-2.5 py-1 rounded-lg border border-slate-700/80 shadow-md">
                         <span className="size-2 rounded-full bg-red-500 animate-ping" />
                         <span className="font-bold text-white uppercase tracking-wider text-[11px]">
                           LIVE • {selectedDetailRuang.nama}
@@ -11034,44 +11034,34 @@ export default function LandingPage() {
                       <div className="flex items-center gap-2">
                         <button
                           type="button"
-                          onClick={refreshSnapshotSeamless}
-                          className="px-2 py-0.5 rounded-md bg-black/85 hover:bg-black text-cyan-300 hover:text-white border border-slate-700 text-[10px] font-bold flex items-center gap-1 cursor-pointer transition-colors shadow-xs"
-                          title="Segarkan Frame Kamera Tanpa Kedip"
+                          onClick={(e) => {
+                            const img = e.currentTarget.closest(".relative")?.querySelector("img");
+                            if (img) {
+                              const port = selectedDetailRuang.cctv?.port || "5542";
+                              img.src = `/api/cctv/snapshot?cam=${port}&t=${Date.now()}`;
+                            }
+                          }}
+                          className="px-2 py-0.5 rounded-md bg-black/80 hover:bg-black text-cyan-300 hover:text-white border border-slate-700 text-[10px] font-bold flex items-center gap-1 cursor-pointer transition-colors shadow-xs"
+                          title="Segarkan Frame Kamera"
                         >
                           <RefreshCw className="size-3 text-cyan-400" />
                           <span>Segarkan</span>
                         </button>
-                        <div className="bg-black/85 backdrop-blur-xs px-2.5 py-1 rounded-lg border border-slate-700/80 text-emerald-400 font-bold text-[11px] shadow-md">
-                          {mounted ? currentTime.toLocaleDateString("id-ID", { day: "2-digit", month: "2-digit", year: "numeric" }) + " " + currentTime.toLocaleTimeString("id-ID") + " WIB" : "LIVE STREAM"}
+                        <div className="bg-black/80 backdrop-blur-xs px-2.5 py-1 rounded-lg border border-slate-700/80 text-emerald-400 font-bold text-[11px] shadow-md">
+                          {mounted ? currentTime.toLocaleTimeString("id-ID") + " WIB" : "LIVE STREAM"}
                         </div>
                       </div>
                     </div>
 
-                    {/* Bottom HUD: Model, Mode Switch & Status */}
+                    {/* Bottom HUD: Model & Status */}
                     <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[10px] font-mono text-slate-300 select-none z-10">
-                      <div className="bg-black/85 backdrop-blur-xs px-2.5 py-1 rounded-lg border border-slate-700/80">
+                      <div className="bg-black/80 backdrop-blur-xs px-2.5 py-1 rounded-lg border border-slate-700/80">
                         <span>HIKVISION NVR-116MH-C • RTSP PORT {selectedDetailRuang.cctv?.port || "5542"} (CH 102)</span>
                       </div>
 
-                      <div className="flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            if (cctvMode === "stream") {
-                              setCctvMode("snapshot");
-                              refreshSnapshotSeamless();
-                            } else {
-                              setCctvMode("stream");
-                            }
-                          }}
-                          className="px-2.5 py-1 rounded-lg bg-blue-950/90 hover:bg-blue-900 text-blue-200 border border-blue-700 text-[10px] font-bold cursor-pointer transition-colors shadow-xs"
-                        >
-                          {cctvMode === "stream" ? "Mode: Live Stream (25 FPS)" : "Mode: Snapshot Auto"}
-                        </button>
-                        <div className="flex items-center gap-1.5 bg-black/85 backdrop-blur-xs px-2.5 py-1 rounded-lg border border-slate-700/80 text-emerald-400 font-bold">
-                          <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                          <span>ONLINE 25 FPS</span>
-                        </div>
+                      <div className="flex items-center gap-1.5 bg-black/80 backdrop-blur-xs px-2.5 py-1 rounded-lg border border-slate-700/80 text-emerald-400 font-bold">
+                        <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                        <span>ONLINE 25 FPS</span>
                       </div>
                     </div>
                   </div>
@@ -11102,37 +11092,9 @@ export default function LandingPage() {
 
               ) : (
 
-                /* Ruangan yang Belum Terpasang CCTV: Tampilkan Foto Resmi + Banner Antrean */
+                /* Ruangan yang Belum Terpasang CCTV: Banner Antrean */
 
                 <div className="space-y-3">
-
-                  {selectedDetailRuang.image && (
-
-                    <div className="relative h-44 rounded-2xl overflow-hidden border border-slate-200 shadow-xs">
-
-                      <img
-
-                        src={selectedDetailRuang.image}
-
-                        alt={selectedDetailRuang.nama}
-
-                        className="w-full h-full object-cover"
-
-                      />
-
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent flex items-end p-4">
-
-                        <span className="text-xs text-white font-medium">
-
-                          {selectedDetailRuang.deskripsi}
-
-                        </span>
-
-                      </div>
-
-                    </div>
-
-                  )}
 
                   <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-3 flex items-center justify-between text-xs text-slate-600">
 
@@ -11155,6 +11117,127 @@ export default function LandingPage() {
                 </div>
 
               )}
+
+              {(() => {
+                const ROOM_PHOTOS: Record<string, string[]> = {
+                  "L3R2 Aula Barat / Utama": [
+                    "/images/ruangan/aula-barat-utama/1.jpg",
+                    "/images/ruangan/aula-barat-utama/2.jpg",
+                    "/images/ruangan/aula-barat-utama/3.jpg",
+                  ],
+                  "L3R1 Aula Timur / TEFA": [
+                    "/images/ruangan/aula-timur-tefa/1.jpg",
+                    "/images/ruangan/aula-timur-tefa/2.jpg",
+                    "/images/ruangan/aula-timur-tefa/3.jpg",
+                  ],
+                  "L2 R2 Lab AI": [
+                    "/images/ruangan/l2-r2-lab-ai/1.jpg",
+                    "/images/ruangan/l2-r2-lab-ai/2.jpg",
+                    "/images/ruangan/l2-r2-lab-ai/3.jpg",
+                  ],
+                  "L2R4 Lab Mikrokontroller": [
+                    "/images/ruangan/l2r4-lab-mikrokontroler/1.jpg",
+                    "/images/ruangan/l2r4-lab-mikrokontroler/2.jpg",
+                    "/images/ruangan/l2r4-lab-mikrokontroler/3.jpg",
+                  ],
+                  "L2R3 Lab Multimedia": [
+                    "/images/ruangan/l2r3-lab-multimedia/1.jpg",
+                    "/images/ruangan/l2r3-lab-multimedia/2.jpg",
+                    "/images/ruangan/l2r3-lab-multimedia/3.jpg",
+                  ],
+                  "L1R1 Lab 3 THP (Lab Produksi)": [
+                    "/images/ruangan/l1r1-lab-3-thp/1.jpg",
+                    "/images/ruangan/l1r1-lab-3-thp/2.jpg",
+                    "/images/ruangan/l1r1-lab-3-thp/3.jpg",
+                  ],
+                  "L1R2 Lab 2 THP (Lab Pengembangan)": [
+                    "/images/ruangan/l1r2-lab-2-thp/1.jpg",
+                    "/images/ruangan/l1r2-lab-2-thp/2.jpg",
+                    "/images/ruangan/l1r2-lab-2-thp/3.jpg",
+                  ],
+                  "L1R4 Lab 1 THP (Lab Analisis)": [
+                    "/images/ruangan/l1r4-lab-1-thp/1.jpg",
+                    "/images/ruangan/l1r4-lab-1-thp/2.jpg",
+                    "/images/ruangan/l1r4-lab-1-thp/3.jpg",
+                  ],
+                  "L2R3 Ruang Kelas": [
+                    "/images/ruangan/l2r3-ruang-kelas/1.jpg",
+                    "/images/ruangan/l2r3-ruang-kelas/2.jpg",
+                    "/images/ruangan/l2r3-ruang-kelas/3.jpg",
+                  ],
+                  "L3R1 Kelas Umum": [
+                    "/images/ruangan/l3r1-ruang-kelas/1.jpg",
+                    "/images/ruangan/l3r1-ruang-kelas/2.jpg",
+                    "/images/ruangan/l3r1-ruang-kelas/3.jpg",
+                  ],
+                  "L3R2 Kelas Umum": [
+                    "/images/ruangan/l3r2-kelas-umum/1.jpg",
+                    "/images/ruangan/l3r2-kelas-umum/2.jpg",
+                    "/images/ruangan/l3r2-kelas-umum/3.jpg",
+                  ],
+                  "L3R3 Kelas Umum": [
+                    "/images/ruangan/l3r3-kelas-umum/1.jpg",
+                    "/images/ruangan/l3r3-kelas-umum/2.jpg",
+                    "/images/ruangan/l3r3-kelas-umum/3.jpg",
+                  ],
+                  "L3R4 Kelas Umum": [
+                    "/images/ruangan/l3r4-kelas-umum/1.jpg",
+                    "/images/ruangan/l3r4-kelas-umum/2.jpg",
+                    "/images/ruangan/l3r4-kelas-umum/3.jpg",
+                  ],
+                };
+                const photos = ROOM_PHOTOS[selectedDetailRuang.nama];
+                if (!photos || photos.length === 0) return null;
+                const currentIdx = detailPhotoIndex % photos.length;
+                return (
+                  <div className="mt-3 space-y-2">
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800">
+                      <span>Dokumentasi Ruangan ({photos.length} Foto)</span>
+                    </div>
+                    <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-slate-200/80 border border-slate-200">
+                      <img
+                        src={photos[currentIdx]}
+                        alt={`${selectedDetailRuang.nama} - Foto ${currentIdx + 1}`}
+                        className="w-full h-full object-contain"
+                      />
+                      <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-slate-900/75 text-white text-[11px] font-bold">
+                        {currentIdx + 1} / {photos.length}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setDetailPhotoIndex((prev) => (prev - 1 + photos.length) % photos.length)}
+                        className="absolute left-2.5 top-1/2 -translate-y-1/2 size-8 rounded-full bg-white/90 text-slate-800 shadow-md flex items-center justify-center hover:scale-105 transition-transform cursor-pointer font-bold"
+                        aria-label="Foto sebelumnya"
+                      >
+                        &lsaquo;
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setDetailPhotoIndex((prev) => (prev + 1) % photos.length)}
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 size-8 rounded-full bg-white/90 text-slate-800 shadow-md flex items-center justify-center hover:scale-105 transition-transform cursor-pointer font-bold"
+                        aria-label="Foto berikutnya"
+                      >
+                        &rsaquo;
+                      </button>
+                    </div>
+                    <div className="flex items-center justify-center gap-1.5 pt-0.5">
+                      {photos.map((_, idx) => (
+                        <button
+                          key={idx}
+                          type="button"
+                          onClick={() => setDetailPhotoIndex(idx)}
+                          className={`h-2 rounded-full transition-all cursor-pointer ${
+                            idx === currentIdx
+                              ? "w-4 bg-blue-700"
+                              : "w-2 bg-slate-300"
+                          }`}
+                          aria-label={`Pilih foto ${idx + 1}`}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                );
+              })()}
 
 
 
@@ -11591,270 +11674,6 @@ export default function LandingPage() {
 
 
       )}
-
-
-
-
-
-
-
-      {/* 8. SECTION CEK STATUS PERSETUJUAN & NOTIFIKASI WAG */}
-
-
-
-      <section id="lacak" className="py-12 sm:py-20 bg-slate-50 border-b border-slate-200 scroll-mt-28">
-
-
-
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-
-
-
-          <div className="bg-white rounded-3xl p-8 sm:p-12 border-2 border-slate-200 shadow-xl reveal-init">
-
-
-
-            <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-
-
-
-              <div>
-
-
-
-                <div className="capsule-liquid-emerald px-4 py-2 gap-2 text-xs font-extrabold mb-3 shadow-xs">
-
-
-
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
-
-
-
-                  <span>Sistem Verifikasi Pos Satpam &amp; ACC Dosen</span>
-
-
-
-                </div>
-
-
-
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-950 font-heading tracking-tight">
-
-
-
-                  Cek Status Pengajuan Izin Mahasiswa
-
-
-
-                </h2>
-
-
-
-                <p className="text-sm sm:text-base text-slate-700 mt-2 font-medium leading-relaxed">
-
-
-
-                  Masukkan <strong>NIM</strong> (contoh: <code className="text-blue-800 font-mono font-bold">V3924005</code>), <strong>Nama Mahasiswa</strong>, atau <strong>Nomor Tiket</strong> untuk memeriksa secara live apakah permohonan izin lab/ruangan Anda sudah di-ACC atau masih menunggu verifikasi.
-
-
-
-                </p>
-
-
-
-              </div>
-
-
-
-              <div className="size-14 rounded-2xl bg-cyan-100 border border-cyan-300 text-cyan-950 flex items-center justify-center shrink-0 shadow-sm">
-
-
-
-                <BellRing className="size-8 text-cyan-800" />
-
-
-
-              </div>
-
-
-
-            </div>
-
-
-
-
-
-
-
-            <form onSubmit={handleLacakTiket} className="flex flex-wrap gap-3">
-
-
-
-              <div className="relative flex-1 min-w-[240px]">
-
-
-
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-slate-500" />
-
-
-
-                <input
-
-
-
-                  type="text"
-
-
-
-                  value={ticketInput}
-
-
-
-                  onChange={(e) => {
-
-
-
-                    setTicketInput(e.target.value);
-
-
-
-                    if (ticketSearchError) setTicketSearchError(null);
-
-
-
-                  }}
-
-
-
-                  placeholder="Ketik NIM (contoh: V3924005), Nama Mahasiswa, atau No. Tiket..."
-
-
-
-                  className="w-full pl-11 pr-4 py-3.5 rounded-xl border-2 border-slate-300 text-sm font-semibold text-slate-950 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 focus:outline-none placeholder:text-slate-400 shadow-2xs"
-
-
-
-                  required
-
-
-
-                />
-
-
-
-              </div>
-
-
-
-              <button
-
-
-
-                type="submit"
-
-
-
-                disabled={isSearchingTicket}
-
-
-
-                className="px-7 py-3.5 rounded-xl bg-blue-950 hover:bg-blue-900 text-amber-300 font-extrabold text-xs font-heading shadow-md transition-all cursor-pointer flex items-center gap-2 disabled:opacity-50"
-
-
-
-              >
-
-
-
-                {isSearchingTicket ? (
-
-
-
-                  <>
-
-
-
-                    <Loader2 className="size-4 animate-spin text-amber-300" />
-
-
-
-                    <span>Mengecek Database...</span>
-
-
-
-                  </>
-
-
-
-                ) : (
-
-
-
-                  <>
-
-
-
-                    <span>Cek Status Pengajuan</span>
-
-
-
-                    <ArrowRight className="size-4" />
-
-
-
-                  </>
-
-
-
-                )}
-
-
-
-              </button>
-
-
-
-            </form>
-
-
-
-
-
-
-
-            {ticketSearchError && (
-
-
-
-              <div className="mt-4 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium flex items-center gap-2">
-
-
-
-                <AlertCircle className="size-4 text-rose-600 shrink-0" />
-
-
-
-                <span>{ticketSearchError}</span>
-
-
-
-              </div>
-
-
-
-            )}
-
-
-
-          </div>
-
-
-
-        </div>
-
-
-
-      </section>
 
 
 

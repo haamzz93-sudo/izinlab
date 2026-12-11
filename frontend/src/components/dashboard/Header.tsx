@@ -27,6 +27,13 @@ interface HeaderProps {
   onToggleDarkMode: () => void;
   onOpenSettings: () => void;
   currentTime: string;
+  studentProfile?: {
+    nama?: string;
+    nim?: string;
+    email?: string;
+    prodi?: string;
+    no_wa?: string;
+  };
 }
 
 export default function Header({
@@ -39,6 +46,7 @@ export default function Header({
   onToggleDarkMode,
   onOpenSettings,
   currentTime,
+  studentProfile,
 }: HeaderProps) {
   const [notifOpen, setNotifOpen] = useState(false);
   const notifRef = useRef<HTMLDivElement>(null);
@@ -103,9 +111,36 @@ export default function Header({
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [unreadCount, setUnreadCount] = useState<number>(0);
 
+  const getActiveUserContext = () => {
+    let sess: any = {};
+    if (typeof window !== "undefined") {
+      try {
+        const raw = localStorage.getItem("mahalab_session");
+        if (raw) sess = JSON.parse(raw);
+      } catch {
+        // ignore
+      }
+    }
+    return {
+      role: currentRole || sess.role || "mahasiswa",
+      email: studentProfile?.email || sess.email || "",
+      nim: studentProfile?.nim || sess.nim || "",
+      nip: sess.nip || "",
+      name: studentProfile?.nama || sess.name || sess.nama || "",
+    };
+  };
+
   const fetchNotifications = async () => {
     try {
-      const res = await fetch("/api/notifications", { cache: "no-store" });
+      const ctx = getActiveUserContext();
+      const qs = new URLSearchParams({
+        role: ctx.role,
+        email: ctx.email,
+        nim: ctx.nim,
+        nip: ctx.nip,
+        name: ctx.name,
+      }).toString();
+      const res = await fetch(`/api/notifications?${qs}`, { cache: "no-store" });
       if (!res.ok) return;
       const data = await res.json();
       if (Array.isArray(data.notifications)) {
@@ -125,7 +160,7 @@ export default function Header({
       fetch("/api/wa-reminder", { cache: "no-store" }).catch(() => {});
     }, 15000);
     return () => clearInterval(interval);
-  }, []);
+  }, [currentRole, studentProfile?.email, studentProfile?.nim, studentProfile?.nama]);
 
   const handleToggleNotif = async () => {
     const nextOpen = !notifOpen;
@@ -136,7 +171,7 @@ export default function Header({
           const res = await fetch("/api/notifications", {
             method: "PATCH",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ markAll: true }),
+            body: JSON.stringify({ markAll: true, user: getActiveUserContext() }),
           });
           if (res.ok) {
             const data = await res.json();
@@ -160,7 +195,7 @@ export default function Header({
       const res = await fetch("/api/notifications", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: notif.id }),
+        body: JSON.stringify({ id: notif.id, user: getActiveUserContext() }),
       });
       if (!res.ok) return;
       const data = await res.json();
@@ -277,7 +312,11 @@ export default function Header({
               </div>
 
               <div className="space-y-2 max-h-72 overflow-y-auto pr-1">
-                {notifications.map((n) => {
+                {notifications.length === 0 ? (
+                  <div className="py-6 text-center text-xs text-slate-500 dark:text-slate-400 font-medium">
+                    Belum ada notifikasi untuk akun Anda.
+                  </div>
+                ) : notifications.map((n) => {
                   const visual = getNotifVisual(n.type);
                   const IconComp = visual.icon;
                   return (

@@ -166,11 +166,25 @@ export async function POST(req: Request) {
     }
 
     const { createNotification } = await import("@/lib/notifications");
+    // 1. Notifikasi khusus ke Dosen Verifikator yang dituju
     await createNotification({
       title: "Pengajuan Izin Baru",
       description: `${nama} (${nim}) mengajukan permohonan akses ${ruang}.`,
       timeLabel: noTiket,
       type: "info",
+      targetRole: "dosen",
+      targetName: dosenPembimbing || verifikator || "",
+      targetNim: dosenNip || "",
+    });
+    // 2. Notifikasi konfirmasi khusus ke Mahasiswa pemohon tersebut
+    await createNotification({
+      title: "Permohonan Izin Terkirim",
+      description: `Pengajuan akses ${ruang} (${noTiket}) berhasil dikirim dan menunggu verifikasi ${dosenPembimbing || verifikator || "Dosen"}.`,
+      timeLabel: noTiket,
+      type: "info",
+      targetRole: "mahasiswa",
+      targetNim: nim,
+      targetName: nama,
     });
 
     return NextResponse.json({
@@ -250,6 +264,16 @@ export async function PUT(req: Request) {
         description: `Tiket ${targetPermohonan?.no_tiket ?? whereVal} (${targetPermohonan?.ruang ?? "Ruangan"}) telah disetujui.`,
         timeLabel: "Disetujui",
         type: "success",
+        targetRole: "mahasiswa",
+        targetNim: targetPermohonan?.nim || "",
+        targetName: targetPermohonan?.nama || "",
+      });
+      await createNotification({
+        title: "Gate Pass Aktif (Disetujui)",
+        description: `${targetPermohonan?.nama ?? "Mahasiswa"} (${targetPermohonan?.nim ?? "-"}) diizinkan mengakses ${targetPermohonan?.ruang ?? "Ruangan"} (${targetPermohonan?.no_tiket ?? whereVal}).`,
+        timeLabel: "Disetujui",
+        type: "success",
+        targetRole: "satpam",
       });
     } else if (status === "ditolak") {
       await db.query(
@@ -270,6 +294,17 @@ export async function PUT(req: Request) {
           console.error("Gagal memicu WA rejection:", waErr);
         }
       }
+
+      const { createNotification } = await import("@/lib/notifications");
+      await createNotification({
+        title: "Permohonan Ditolak",
+        description: `Tiket ${targetPermohonan?.no_tiket ?? whereVal} (${targetPermohonan?.ruang ?? "Ruangan"}) belum dapat disetujui. Alasan: ${alasanPenolakan || "Tidak disetujui"}.`,
+        timeLabel: "Ditolak",
+        type: "warning",
+        targetRole: "mahasiswa",
+        targetNim: targetPermohonan?.nim || "",
+        targetName: targetPermohonan?.nama || "",
+      });
     } else if (status === "checkin") {
       await db.query(
         `UPDATE permohonans 

@@ -229,10 +229,11 @@ export async function GET() {
     });
 
     // Pastikan Teras Lantai 2 dan Belakang Gedung Biru selalu ada di daftar fasilitas resmi
+    let nextSyntheticId = formattedRuangans.reduce((max, r) => Math.max(max, Number(r.id) || 0), 0) + 1;
     const hasTeras = formattedRuangans.some((r) => (r.nama || "").toLowerCase().trim() === "teras lantai 2");
     if (!hasTeras) {
       formattedRuangans.push({
-        id: 16,
+        id: nextSyntheticId++,
         nama: "Teras Lantai 2",
         gedung: "GEDUNG BIRU",
         kategori: "ruang",
@@ -248,7 +249,7 @@ export async function GET() {
     const hasBelakang = formattedRuangans.some((r) => (r.nama || "").toLowerCase().trim() === "belakang gedung biru");
     if (!hasBelakang) {
       formattedRuangans.push({
-        id: 17,
+        id: nextSyntheticId++,
         nama: "Belakang Gedung Biru",
         gedung: "GEDUNG BIRU",
         kategori: "ruang",

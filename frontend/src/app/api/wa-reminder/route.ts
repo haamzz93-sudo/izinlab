@@ -78,6 +78,16 @@ export async function GET() {
           description: `Izin akses ${r.ruang} (${r.no_tiket}) akan berakhir pada ${parsed.jamSelesai} WIB. Segera kembalikan kunci ke Pos Satpam.`,
           timeLabel: "15 Menit Lagi",
           type: "warning",
+          targetRole: "mahasiswa",
+          targetNim: r.nim,
+          targetName: r.nama,
+        });
+        await createNotification({
+          title: "Info Sisa Waktu 15 Menit",
+          description: `Peminjaman ${r.ruang} oleh ${r.nama} (${r.nim} • ${r.no_tiket}) akan berakhir pukul ${parsed.jamSelesai} WIB.`,
+          timeLabel: "15 Menit Lagi",
+          type: "warning",
+          targetRole: "satpam",
         });
 
         triggered.push({ noTiket: r.no_tiket, ruang: r.ruang, jamSelesai: parsed.jamSelesai, dispatches });

@@ -577,7 +577,6 @@ export default function Sidebar({
                       <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
                       <span>{isMahasiswa ? "Google SSO Aktif" : "SSO & DB Aktif"}</span>
                     </span>
-                    <span className="font-mono text-slate-400 dark:text-slate-500">MySQL 3307</span>
                   </div>
                 </div>
 

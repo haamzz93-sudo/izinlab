@@ -87,13 +87,17 @@ export async function POST(request: Request) {
       );
     }
 
-    // Buat notifikasi pembaruan profil
+    // Buat notifikasi pembaruan profil (hanya untuk akun mahasiswa ini + Admin)
     const { createNotification } = await import("@/lib/notifications");
     await createNotification({
       title: "Profil Mahasiswa Diperbarui",
       description: `Data profil Anda (Nama: ${cleanNama || cleanEmail}) telah berhasil diperbarui.`,
       timeLabel: "Baru saja",
       type: "info",
+      targetRole: "mahasiswa",
+      targetEmail: cleanEmail,
+      targetNim: cleanNim,
+      targetName: cleanNama,
     });
 
     // Ambil data terbaru hasil update
