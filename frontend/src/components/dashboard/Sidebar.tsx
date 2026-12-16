@@ -284,7 +284,7 @@ export default function Sidebar({
                   <div className="relative size-9 bg-gradient-to-br from-blue-950 to-blue-900 p-1 rounded-xl shrink-0 flex items-center justify-center border border-white/20 shadow-[0_4px_12px_rgba(23,37,84,0.3)]">
                     <Image
                       src="/images/mahalab_logo.png"
-                      alt="MahaLab PASS Logo"
+                      alt="IzinLab PASS Logo"
                       width={32}
                       height={32}
                       className="object-contain rounded-lg"
@@ -317,12 +317,12 @@ export default function Sidebar({
             ) : (
               <div
                 className="relative size-9 bg-gradient-to-br from-blue-950 to-blue-900 p-1 rounded-xl shrink-0 flex items-center justify-center border border-white/20 shadow-[0_4px_12px_rgba(23,37,84,0.3)] cursor-pointer hover:ring-2 hover:ring-amber-400 transition-all"
-                title="MahaLab PASS - Buka via Header"
+                title="IzinLab PASS - Buka via Header"
                 onClick={() => setSidebarOpen(true)}
               >
                 <Image
                   src="/images/mahalab_logo.png"
-                  alt="MahaLab PASS Logo"
+                  alt="IzinLab PASS Logo"
                   width={32}
                   height={32}
                   className="object-contain rounded-lg"

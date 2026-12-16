@@ -29,7 +29,7 @@ export default function Footer({ darkMode }: FooterProps) {
           </span>
           <span className="text-amber-700/60 hidden sm:inline">&bull;</span>
           <span className="drop-shadow-xs text-center sm:text-left text-[10px]">
-            &copy; {new Date().getFullYear()} MahaLab PASS &bull; <span className="hidden sm:inline">Universitas Sebelas Maret (Kampus Caruban Madiun)</span><span className="sm:hidden">UNS Madiun</span>
+            &copy; {new Date().getFullYear()} IzinLab PASS &bull; <span className="hidden sm:inline">Universitas Sebelas Maret (Kampus Caruban Madiun)</span><span className="sm:hidden">UNS Madiun</span>
           </span>
         </div>
       </div>

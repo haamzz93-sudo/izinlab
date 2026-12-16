@@ -362,7 +362,7 @@ function LoginContent() {
         </div>
       </header>
 
-      {/* MAIN CONTAINER CARD (KEMBALI KE DESAIN ASLI MAHALAB UNS) */}
+      {/* MAIN CONTAINER CARD (KEMBALI KE DESAIN ASLI IZINLAB UNS) */}
       <main className="max-w-5xl mx-auto w-full px-3 sm:px-4 py-3 sm:py-5 my-auto">
         <div className="bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 transition-all">
           
@@ -782,7 +782,7 @@ function LoginContent() {
             {/* Hak Cipta & Info Footer */}
             <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[10px] text-slate-400">
               <span>&copy; 2026 Universitas Sebelas Maret (UNS) PSDKU Caruban Madiun</span>
-              <span className="font-medium text-slate-500">MahaLab PASS v2.0</span>
+              <span className="font-medium text-slate-500">IzinLab PASS v2.0</span>
             </div>
           </div>
         </div>
@@ -797,7 +797,7 @@ function LoginContent() {
 
       {/* FOOTER NAVIGASI BAWAH */}
       <footer className="w-full py-3 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border-t border-slate-200/80 dark:border-slate-800/80 text-center text-[11px] text-slate-500 dark:text-slate-400">
-        Sistem MahaLab UNS Caruban Madiun &bull; Single Sign-On (SSO) &bull; Terintegrasi Master Data Civitas
+        Sistem IzinLab UNS Caruban Madiun &bull; Single Sign-On (SSO) &bull; Terintegrasi Master Data Civitas
       </footer>
     </div>
   );

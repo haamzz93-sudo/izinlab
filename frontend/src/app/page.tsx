@@ -1384,7 +1384,7 @@ export default function LandingPage() {
 
 
 
-    nama_portal: "MahaLab PASS UNS Kampus Caruban Madiun",
+    nama_portal: "IzinLab PASS UNS Kampus Caruban Madiun",
 
 
 
@@ -1396,7 +1396,7 @@ export default function LandingPage() {
 
 
 
-    hero_tagline: "MahaLab UNS • Sistem Perizinan Akses Lab & Ruangan",
+    hero_tagline: "IzinLab UNS • Sistem Perizinan Akses Lab & Ruangan",
 
 
 
@@ -1580,7 +1580,7 @@ export default function LandingPage() {
 
 
 
-            nama_portal: s.namaPortal || "MahaLab PASS UNS Kampus Caruban Madiun",
+            nama_portal: s.namaPortal || "IzinLab PASS UNS Kampus Caruban Madiun",
 
 
 
@@ -1592,7 +1592,7 @@ export default function LandingPage() {
 
 
 
-            hero_tagline: s.heroTagline || "MahaLab UNS • Sistem Perizinan Akses Lab & Ruangan",
+            hero_tagline: s.heroTagline || "IzinLab UNS • Sistem Perizinan Akses Lab & Ruangan",
 
 
 
@@ -2793,7 +2793,7 @@ export default function LandingPage() {
 
 
 
-      judul: "Jadwal Memenuhi Regulasi MahaLab UNS",
+      judul: "Jadwal Memenuhi Regulasi IzinLab UNS",
 
 
 
@@ -3281,7 +3281,7 @@ export default function LandingPage() {
 
 
 
-    const content = `#EXTM3U\n#EXTINF:-1,CCTV MahaLab UNS - ${namaRuang}\n${url}\n`;
+    const content = `#EXTM3U\n#EXTINF:-1,CCTV IzinLab UNS - ${namaRuang}\n${url}\n`;
 
 
 
@@ -3409,7 +3409,7 @@ export default function LandingPage() {
 
 
 
-          desc: "Akses MahaLab dibuka tepat 17.15 WIB setelah perkuliahan selesai.",
+          desc: "Akses IzinLab dibuka tepat 17.15 WIB setelah perkuliahan selesai.",
 
 
 
@@ -3433,7 +3433,7 @@ export default function LandingPage() {
 
 
 
-          status: "Sesi Izin Malam MahaLab Aktif",
+          status: "Sesi Izin Malam IzinLab Aktif",
 
 
 
@@ -3497,7 +3497,7 @@ export default function LandingPage() {
 
 
 
-          status: "Sesi Akhir Pekan MahaLab Buka",
+          status: "Sesi Akhir Pekan IzinLab Buka",
 
 
 
@@ -4109,7 +4109,7 @@ export default function LandingPage() {
 
 
 
-          {/* LEFT: MAHALAB CAMPUS BADGE */}
+          {/* LEFT: IZINLAB CAMPUS BADGE */}
 
 
 
@@ -4125,11 +4125,11 @@ export default function LandingPage() {
 
 
 
-              <span className="hidden sm:inline">MahaLab PASS &bull; Portal Resmi Izin Riset &amp; Fasilitas UNS Kampus Madiun</span>
+              <span className="hidden sm:inline">IzinLab PASS &bull; Portal Resmi Izin Riset &amp; Fasilitas UNS Kampus Madiun</span>
 
 
 
-              <span className="sm:hidden font-bold">MahaLab PASS &bull; UNS Madiun</span>
+              <span className="sm:hidden font-bold">IzinLab PASS &bull; UNS Madiun</span>
 
 
 
@@ -4401,7 +4401,7 @@ export default function LandingPage() {
 
 
 
-            {/* BRANDING: MAHALAB EMBLEM + UNS TRANSPARAN */}
+            {/* BRANDING: IZINLAB EMBLEM + UNS TRANSPARAN */}
 
 
 
@@ -4473,7 +4473,7 @@ export default function LandingPage() {
 
 
 
-                {/* Distinct MahaLab Emblem */}
+                {/* Distinct IzinLab Emblem */}
 
 
 
@@ -4489,7 +4489,7 @@ export default function LandingPage() {
 
 
 
-                    alt="MahaLab PASS Logo"
+                    alt="IzinLab PASS Logo"
 
 
 
@@ -5073,7 +5073,7 @@ export default function LandingPage() {
 
 
 
-      {/* 3. HERO SECTION PANORAMIC: MAHALAB SMART PASS EXPERIENCE */}
+      {/* 3. HERO SECTION PANORAMIC: IZINLAB SMART PASS EXPERIENCE */}
 
 
 
@@ -5173,7 +5173,7 @@ export default function LandingPage() {
 
 
 
-          {/* WATERMARK EMBLEM: MAHALAB SMART PASS (Top-Right Floating Liquid Glass - HIDDEN ON MOBILE TO PREVENT OVERLAP) */}
+          {/* WATERMARK EMBLEM: IZINLAB SMART PASS (Top-Right Floating Liquid Glass - HIDDEN ON MOBILE TO PREVENT OVERLAP) */}
 
 
 
@@ -5189,7 +5189,7 @@ export default function LandingPage() {
 
 
 
-              alt="MahaLab Logo"
+              alt="IzinLab Logo"
 
 
 
@@ -5213,7 +5213,7 @@ export default function LandingPage() {
 
 
 
-                  {portalSettings?.nama_portal ? portalSettings.nama_portal.split(" ")[0] : "MahaLab"} <span className="text-amber-400">PASS</span>
+                  {portalSettings?.nama_portal ? portalSettings.nama_portal.split(" ")[0] : "IzinLab"} <span className="text-amber-400">PASS</span>
 
 
 
@@ -5297,7 +5297,7 @@ export default function LandingPage() {
 
 
 
-                  <span className="truncate">{portalSettings?.hero_tagline || "MahaLab UNS • Sistem Perizinan Akses Lab & Ruangan"}</span>
+                  <span className="truncate">{portalSettings?.hero_tagline || "IzinLab UNS • Sistem Perizinan Akses Lab & Ruangan"}</span>
 
 
 
@@ -5349,7 +5349,7 @@ export default function LandingPage() {
 
 
 
-                    <span>AJUKAN IZIN MAHALAB</span>
+                    <span>AJUKAN IZIN IZINLAB</span>
 
 
 
@@ -5649,7 +5649,7 @@ export default function LandingPage() {
 
 
 
-            {/* 3 KLAIM MAHALAB (UNIFORM RESPONSIVE 3-COLUMN GRID DARI DATABASE) */}
+            {/* 3 KLAIM IZINLAB (UNIFORM RESPONSIVE 3-COLUMN GRID DARI DATABASE) */}
 
 
 
@@ -6017,7 +6017,7 @@ export default function LandingPage() {
 
 
 
-      {/* 4. SECTION 4 PILAR UTAMA MAHALAB (REVEAL-ON-SCROLL) */}
+      {/* 4. SECTION 4 PILAR UTAMA IZINLAB (REVEAL-ON-SCROLL) */}
 
 
 
@@ -6053,7 +6053,7 @@ export default function LandingPage() {
 
 
 
-              4 Pilar Keunggulan Sistem MahaLab UNS
+              4 Pilar Keunggulan Sistem IzinLab UNS
 
 
 
@@ -6889,7 +6889,7 @@ export default function LandingPage() {
 
 
 
-                Cek Kelayakan Jadwal Izin MahaLab
+                Cek Kelayakan Jadwal Izin IzinLab
 
 
 
@@ -7277,7 +7277,7 @@ export default function LandingPage() {
 
 
 
-      {/* 7. SECTION RADAR OKUPANSI REAL-TIME MAHALAB */}
+      {/* 7. SECTION RADAR OKUPANSI REAL-TIME IZINLAB */}
 
 
 
@@ -8269,7 +8269,7 @@ export default function LandingPage() {
 
 
 
-                  Menampilkan Okupansi MahaLab: <strong className="text-slate-950 font-black">{formattedSelectedDate} {isToday ? "(Hari Ini)" : ""}</strong>
+                  Menampilkan Okupansi IzinLab: <strong className="text-slate-950 font-black">{formattedSelectedDate} {isToday ? "(Hari Ini)" : ""}</strong>
 
 
 
@@ -10673,7 +10673,7 @@ export default function LandingPage() {
 
 
 
-                              + Ajukan Izin MahaLab
+                              + Ajukan Izin IzinLab
 
 
 
@@ -11916,7 +11916,7 @@ export default function LandingPage() {
 
 
 
-            {/* BRANDING DUAL LOGO: UNS & MAHALAB */}
+            {/* BRANDING DUAL LOGO: UNS & IZINLAB */}
 
 
 
@@ -11976,7 +11976,7 @@ export default function LandingPage() {
 
 
 
-                  alt="Logo MahaLab PASS"
+                  alt="Logo IzinLab PASS"
 
 
 
@@ -12008,7 +12008,7 @@ export default function LandingPage() {
 
 
 
-                    MahaLab PASS &bull; {portalSettings?.subjudul_portal || "Kampus Caruban Madiun"}
+                    IzinLab PASS &bull; {portalSettings?.subjudul_portal || "Kampus Caruban Madiun"}
 
 
 
@@ -12136,7 +12136,7 @@ export default function LandingPage() {
 
 
 
-            {/* PINTASAN MAHALAB */}
+            {/* PINTASAN IZINLAB */}
 
 
 
@@ -12144,7 +12144,7 @@ export default function LandingPage() {
 
 
 
-              <span className="font-bold text-white uppercase tracking-wider block font-heading">Pintasan MahaLab</span>
+              <span className="font-bold text-white uppercase tracking-wider block font-heading">Pintasan IzinLab</span>
 
 
 
@@ -12516,7 +12516,7 @@ export default function LandingPage() {
 
 
 
-            <span className="text-cyan-400 font-semibold">{portalSettings?.nama_portal || "MahaLab UNS"} &bull; Smart Pass &amp; Lab Access Portal</span>
+            <span className="text-cyan-400 font-semibold">{portalSettings?.nama_portal || "IzinLab UNS"} &bull; Smart Pass &amp; Lab Access Portal</span>
 
 
 
@@ -13132,7 +13132,7 @@ export default function LandingPage() {
 
 
 
-                Data real-time dari database MySQL MahaLab UNS.
+                Data real-time dari database MySQL IzinLab UNS.
 
 
 

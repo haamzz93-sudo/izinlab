@@ -14,7 +14,7 @@ export async function GET() {
   } catch (err) {}
 
   return NextResponse.json({
-    service: "MahaLab Real CCTV Streamer",
+    service: "IzinLab Real CCTV Streamer",
     status: "connecting",
     public_ip: "36.64.78.211",
     cameras: [

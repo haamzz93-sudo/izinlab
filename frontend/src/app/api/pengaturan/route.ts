@@ -126,7 +126,7 @@ export async function GET() {
         namaPortal: row.nama_portal,
         subjudulPortal: row.subjudul_portal || "Universitas Sebelas Maret (UNS) Kampus Caruban Madiun",
         deskripsiSistem: row.deskripsi_sistem || "Sistem Terpadu Izin Akses Laboratorium, Ruang Kuliah & Fasilitas Kampus",
-        heroTagline: row.hero_tagline || "MahaLab UNS • Sistem Perizinan Akses Lab & Ruangan",
+        heroTagline: row.hero_tagline || "IzinLab UNS • Sistem Perizinan Akses Lab & Ruangan",
         heroTitle: row.hero_title || "Izin Riset, Lab & Fasilitas Mandiri Mahasiswa",
         heroDescription: row.hero_description || "Portal resmi mahasiswa Kampus Caruban Madiun untuk perizinan penggunaan laboratorium praktikum, riset TA, dan kegiatan HIMA di luar jam kuliah dengan verifikasi dosen dan notifikasi otomatis ke WAG Satpam.",
         logoUrl: row.logo_url || "/images/mahalab_logo.png",

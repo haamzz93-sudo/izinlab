@@ -12,7 +12,7 @@ export default function SsoAuthorizePage() {
 
   return (
     <div className="min-h-screen bg-[#070d1e] text-white flex items-center justify-center text-xs font-semibold">
-      Mengarahkan ke Single Sign-On (SSO) MahaLab UNS...
+      Mengarahkan ke Single Sign-On (SSO) IzinLab UNS...
     </div>
   );
 }

@@ -74,13 +74,13 @@ const DYNAMIC_VARS = [
 ];
 
 const DEFAULT_PENGATURAN: PengaturanPortal = {
-  nama_portal: "MahaLab PASS UNS Kampus Caruban Madiun",
+  nama_portal: "IzinLab PASS UNS Kampus Caruban Madiun",
   hero_title: "Izin Riset, Lab & Fasilitas Mandiri Mahasiswa",
   sub_title: "Sistem Terpadu Izin Akses Laboratorium, Ruang Kuliah & Fasilitas Kampus",
   kampus_title: "Universitas Sebelas Maret (UNS) Kampus Caruban Madiun",
   subjudul_portal: "Universitas Sebelas Maret (UNS) Kampus Caruban Madiun",
   deskripsi_sistem: "Sistem Terpadu Izin Akses Laboratorium, Ruang Kuliah & Fasilitas Kampus",
-  hero_tagline: "MahaLab UNS • Sistem Perizinan Akses Lab & Ruangan",
+  hero_tagline: "IzinLab UNS • Sistem Perizinan Akses Lab & Ruangan",
   hero_description:
     "Portal resmi mahasiswa Kampus Caruban Madiun untuk perizinan penggunaan laboratorium praktikum, riset TA, dan kegiatan HIMA di luar jam kuliah dengan verifikasi dosen dan notifikasi otomatis ke WAG Satpam.",
   logo_url: "/images/mahalab_logo.png",
@@ -137,7 +137,7 @@ const DEFAULT_PENGATURAN: PengaturanPortal = {
       target: "Dosen Pembimbing / Kalab / Pembina",
       trigger: "Otomatis terkirim ke WhatsApp Dosen Pembimbing saat mahasiswa mengajukan izin baru.",
       deskripsi: "Otomatis terkirim ke WhatsApp Dosen Pembimbing saat mahasiswa mengajukan izin baru.",
-      pesan: `*[MahaLab UNS] PERMOHONAN IZIN AKSES LAB BARU*
+      pesan: `*[IzinLab UNS] PERMOHONAN IZIN AKSES LAB BARU*
 
 Yth. Bapak/Ibu {nama_dosen},
 Mahasiswa: {nama_mahasiswa} ({nim})
@@ -156,7 +156,7 @@ Silakan tinjau dan verifikasi permohonan melalui portal:
       target: "Mahasiswa Pemohon",
       trigger: "Otomatis terkirim ke WhatsApp Mahasiswa Pemohon saat Dosen Pembimbing mengesahkan izin.",
       deskripsi: "Otomatis terkirim ke WhatsApp Mahasiswa Pemohon saat Dosen Pembimbing mengesahkan izin.",
-      pesan: `*[MahaLab UNS] IZIN AKSES DISETUJUI*
+      pesan: `*[IzinLab UNS] IZIN AKSES DISETUJUI*
 
 Yth. {nama_mahasiswa},
 Permohonan izin akses ruangan Anda telah DISETUJUI oleh {nama_dosen}.
@@ -197,7 +197,7 @@ Akses Verifikasi: {link_sistem}`,
       target: "Mahasiswa Pemohon",
       trigger: "Otomatis terkirim ke WhatsApp Mahasiswa apabila permohonan ditolak oleh Dosen Pembimbing.",
       deskripsi: "Otomatis terkirim ke WhatsApp Mahasiswa apabila permohonan ditolak oleh Dosen Pembimbing.",
-      pesan: `*[MahaLab UNS] PEMBERITAHUAN PENOLAKAN IZIN AKSES*
+      pesan: `*[IzinLab UNS] PEMBERITAHUAN PENOLAKAN IZIN AKSES*
 
 Yth. {nama_mahasiswa},
 Permohonan izin akses ruangan No. {no_tiket} di {nama_ruang} BELUM DAPAT DISETUJUI.
@@ -213,7 +213,7 @@ Silakan sesuaikan jadwal atau koordinasikan kembali dengan dosen pembimbing.`,
       target: "Mahasiswa & WAG Satpam",
       trigger: "Otomatis terkirim saat petugas Satpam menyelesaikan check-out dan kunci disimpan di pos jaga.",
       deskripsi: "Otomatis terkirim saat petugas Satpam menyelesaikan check-out dan kunci disimpan di pos jaga.",
-      pesan: `*[MahaLab UNS] PENGINGAT SELESAI AKSES RUANGAN*
+      pesan: `*[IzinLab UNS] PENGINGAT SELESAI AKSES RUANGAN*
 
 Yth. {nama_mahasiswa} & {sapaan_satpam},
 Penggunaan fasilitas {nama_ruang} telah selesai dan kunci telah diserahterimakan di Pos Satpam. Status ruangan kembali TERSEDIA pada sistem.`,
@@ -252,7 +252,7 @@ export default function SuperAdminPengaturan({
   const [testTargetPhone, setTestTargetPhone] = useState("085648918953");
   const [testTargetName, setTestTargetName] = useState("Darmawan Lahru Riatma, S.Kom., M.MT.");
   const [testCustomMessage, setTestCustomMessage] = useState(
-    "*[UJI COBA WABLAS GATEWAY - UNS MADIUN]*\nHalo Bapak/Ibu Verifikator,\nIni adalah pesan konfirmasi pengujian WhatsApp Gateway sistem izin lab MahaLab PASS UNS Kampus Madiun.\n\nStatus: SISTEM ONLINE & SIAP DIGUNAKAN."
+    "*[UJI COBA WABLAS GATEWAY - UNS MADIUN]*\nHalo Bapak/Ibu Verifikator,\nIni adalah pesan konfirmasi pengujian WhatsApp Gateway sistem izin lab IzinLab PASS UNS Kampus Madiun.\n\nStatus: SISTEM ONLINE & SIAP DIGUNAKAN."
   );
   const [testResult, setTestResult] = useState<{ success?: boolean; message?: string; detail?: any } | null>(null);
 
@@ -1650,11 +1650,11 @@ export default function SuperAdminPengaturan({
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
-                {/* 1. LOGO PORTAL MAHALAB */}
+                {/* 1. LOGO PORTAL IZINLAB */}
                 <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-2.5">
                   <div className="flex items-center justify-between">
                     <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 font-heading">
-                      Logo Portal (MahaLab PNG):
+                      Logo Portal (IzinLab PNG):
                     </label>
                     <span className="text-[10px] text-slate-400 font-mono">logo_url</span>
                   </div>
@@ -1663,7 +1663,7 @@ export default function SuperAdminPengaturan({
                     <div className="size-12 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center p-1 shrink-0 overflow-hidden">
                       <img
                         src={config.logo_url || "/images/mahalab_logo.png"}
-                        alt="Preview Logo MahaLab"
+                        alt="Preview Logo IzinLab"
                         className="max-h-full max-w-full object-contain"
                         onError={(e) => {
                           (e.target as HTMLElement).setAttribute("src", "/images/mahalab_logo.png");
@@ -1777,7 +1777,7 @@ export default function SuperAdminPengaturan({
                   </label>
                   <input
                     type="text"
-                    value={config.hero_tagline || "MahaLab UNS • Sistem Perizinan Akses Lab & Ruangan"}
+                    value={config.hero_tagline || "IzinLab UNS • Sistem Perizinan Akses Lab & Ruangan"}
                     onChange={(e) => setConfig({ ...config, hero_tagline: e.target.value })}
                     className="w-full h-10 px-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-xs font-bold"
                   />
@@ -2391,7 +2391,7 @@ export default function SuperAdminPengaturan({
                   rows={8}
                   value={newTplPesan}
                   onChange={(e) => setNewTplPesan(e.target.value)}
-                  placeholder="*[MahaLab UNS] PESAN NOTIFIKASI*&#10;Yth. {nama_mahasiswa},&#10;Ruangan {nama_ruang} mohon dikembalikan..."
+                  placeholder="*[IzinLab UNS] PESAN NOTIFIKASI*&#10;Yth. {nama_mahasiswa},&#10;Ruangan {nama_ruang} mohon dikembalikan..."
                   className="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-mono text-xs whitespace-pre-wrap leading-relaxed"
                 />
               </div>

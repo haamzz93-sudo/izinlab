@@ -1102,7 +1102,7 @@ export default function SuperAdminUsers({
                 <button
                   type="button"
                   onClick={() => {
-                    const randomStr = "MahaLab@" + Math.floor(1000 + Math.random() * 9000);
+                    const randomStr = "IzinLab@" + Math.floor(1000 + Math.random() * 9000);
                     setNewPassword(randomStr);
                     setShowPassword(true);
                   }}

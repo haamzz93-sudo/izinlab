@@ -2751,7 +2751,7 @@ function RuangkuDashboardContent() {
 
 
 
-              pengirim: "WhatsApp Gateway MahaLab UNS",
+              pengirim: "WhatsApp Gateway IzinLab UNS",
 
 
 
@@ -5967,7 +5967,7 @@ https://ruangku.unsmadiun.id/dashboard
 
 
 
-_Sistem MahaLab PASS - PSDKU UNS Kampus Madiun_`;
+_Sistem IzinLab PASS - PSDKU UNS Kampus Madiun_`;
 
 
 
@@ -6523,7 +6523,7 @@ https://ruangku.unsmadiun.id/surat/${item.noTiket}
 
 
 
-*Sistem MahaLab PASS - PSDKU UNS Kampus Caruban Madiun*`;
+*Sistem IzinLab PASS - PSDKU UNS Kampus Caruban Madiun*`;
 
 
 
@@ -6691,7 +6691,7 @@ Dokumen telah dibubuhi Tanda Tangan Elektronik (TTE) dan Barcode Gate Pass resmi
 
 
 
-_Sistem MahaLab PASS - PSDKU UNS Madiun_`;
+_Sistem IzinLab PASS - PSDKU UNS Madiun_`;
 
 
 
@@ -7619,7 +7619,7 @@ Terima kasih telah mematuhi SOP serta menjaga kebersihan dan keamanan fasilitas 
 
 
 
-_Sistem MahaLab PASS - PSDKU UNS Kampus Caruban Madiun_`;
+_Sistem IzinLab PASS - PSDKU UNS Kampus Caruban Madiun_`;
 
 
 
@@ -8679,7 +8679,7 @@ Keterangan: Kunci telah diterima dan disimpan di lemari kunci Pos Satpam. Fasili
 
 
 
-                          : `Pusat Kendali Administrasi Sistem — MahaLab PASS`}
+                          : `Pusat Kendali Administrasi Sistem — IzinLab PASS`}
 
 
 

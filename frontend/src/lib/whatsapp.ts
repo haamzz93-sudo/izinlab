@@ -58,19 +58,19 @@ export async function getWablasConfig(): Promise<{
   const templates: Record<string, string> = {
     submit_pinjam_ruang:
       row.template_izin_baru ||
-      `*[MahaLab UNS] PERMOHONAN IZIN AKSES LAB BARU*\n\nYth. Bapak/Ibu {nama_verifikator},\nMahasiswa: {nama_mahasiswa} ({nim})\nRuangan: {nama_ruang} ({gedung})\nTanggal: {tanggal} ({jam})\nAgenda: {agenda}\n\nSilakan tinjau dan verifikasi permohonan melalui portal:\n{link_verifikasi}`,
+      `*[IzinLab UNS] PERMOHONAN IZIN AKSES LAB BARU*\n\nYth. Bapak/Ibu {nama_verifikator},\nMahasiswa: {nama_mahasiswa} ({nim})\nRuangan: {nama_ruang} ({gedung})\nTanggal: {tanggal} ({jam})\nAgenda: {agenda}\n\nSilakan tinjau dan verifikasi permohonan melalui portal:\n{link_verifikasi}`,
     approve_pinjam_ruang:
       row.template_acc_mahasiswa ||
-      `*[MahaLab UNS] IZIN AKSES DISETUJUI*\n\nYth. {nama_mahasiswa},\nPermohonan izin akses ruangan Anda telah DISETUJUI oleh {nama_verifikator}.\n\nNo. Tiket: {no_tiket}\nRuangan: {nama_ruang}\nJadwal: {tanggal} | {jam}\n\nTunjukkan e-Gate Pass resmi ini kepada Petugas Satpam di pos gerbang kampus untuk check-in:\n{link_sistem}`,
+      `*[IzinLab UNS] IZIN AKSES DISETUJUI*\n\nYth. {nama_mahasiswa},\nPermohonan izin akses ruangan Anda telah DISETUJUI oleh {nama_verifikator}.\n\nNo. Tiket: {no_tiket}\nRuangan: {nama_ruang}\nJadwal: {tanggal} | {jam}\n\nTunjukkan e-Gate Pass resmi ini kepada Petugas Satpam di pos gerbang kampus untuk check-in:\n{link_sistem}`,
     broadcast_satpam_pass:
       row.template_gatepass_satpam ||
       `*[GATE PASS SATPAM UNS MADIUN] NOTIFIKASI IZIN AKSES VALID*\n\nKepada {sapaan_satpam},\nIzin Akses Resmi Telah Disetujui:\nTiket: {no_tiket}\nPenanggung Jawab: {nama_mahasiswa} ({nim})\nRuang: {nama_ruang} ({gedung})\nJam Akses: {jam}\nVerifikator: {nama_verifikator}\n\nMohon lakukan verifikasi check-in saat mahasiswa tiba di lokasi.\nAkses Verifikasi: {link_sistem}`,
     tolak_pinjam_ruang:
       row.template_tolak_mahasiswa ||
-      `*[MahaLab UNS] PEMBERITAHUAN PENOLAKAN IZIN AKSES*\n\nYth. {nama_mahasiswa},\nPermohonan izin akses ruangan No. {no_tiket} di {nama_ruang} BELUM DAPAT DISETUJUI.\nAlasan: {alasan_penolakan}\n\nSilakan sesuaikan jadwal atau koordinasikan kembali dengan dosen pembimbing.`,
+      `*[IzinLab UNS] PEMBERITAHUAN PENOLAKAN IZIN AKSES*\n\nYth. {nama_mahasiswa},\nPermohonan izin akses ruangan No. {no_tiket} di {nama_ruang} BELUM DAPAT DISETUJUI.\nAlasan: {alasan_penolakan}\n\nSilakan sesuaikan jadwal atau koordinasikan kembali dengan dosen pembimbing.`,
     finish_pinjam_ruang:
       row.template_pengingat_selesai ||
-      `*[MahaLab UNS] PENGINGAT SELESAI AKSES RUANGAN*\n\nYth. {nama_mahasiswa} & {sapaan_satpam},\nPenggunaan fasilitas {nama_ruang} telah selesai dan kunci telah diserahterimakan di Pos Satpam. Status ruangan kembali TERSEDIA pada sistem.`,
+      `*[IzinLab UNS] PENGINGAT SELESAI AKSES RUANGAN*\n\nYth. {nama_mahasiswa} & {sapaan_satpam},\nPenggunaan fasilitas {nama_ruang} telah selesai dan kunci telah diserahterimakan di Pos Satpam. Status ruangan kembali TERSEDIA pada sistem.`,
   };
 
   let additionalGroups: any[] = [];
@@ -133,7 +133,7 @@ export async function sendWablasRaw({
       headers: {
         Authorization: authHeader,
         "Content-Type": "application/json",
-        "User-Agent": "MahaLabPASS/UNS-Madiun",
+        "User-Agent": "IzinLabPASS/UNS-Madiun",
       },
       body: JSON.stringify(payloadV2),
     });
@@ -158,7 +158,7 @@ export async function sendWablasRaw({
         headers: {
           Authorization: authHeader,
           "Content-Type": "application/x-www-form-urlencoded",
-          "User-Agent": "MahaLabPASS/UNS-Madiun",
+          "User-Agent": "IzinLabPASS/UNS-Madiun",
         },
         body: params.toString(),
       });
@@ -281,7 +281,7 @@ const DEFAULT_BROADCAST_SATPAM_TEMPLATE =
   `*[GATE PASS SATPAM UNS MADIUN] NOTIFIKASI IZIN AKSES VALID*\n\nKepada {sapaan_satpam},\nIzin Akses Resmi Telah Disetujui:\nTiket: {no_tiket}\nPenanggung Jawab: {nama_mahasiswa} ({nim})\nRuang: {nama_ruang} ({gedung})\nJam Akses: {jam}\nVerifikator: {nama_verifikator}\n\nMohon lakukan verifikasi check-in saat mahasiswa tiba di lokasi.\nAkses Verifikasi: {link_sistem}`;
 
 const DEFAULT_TOLAK_TEMPLATE =
-  `*[MahaLab UNS] PEMBERITAHUAN PENOLAKAN IZIN AKSES*\n\nYth. {nama_mahasiswa},\nPermohonan izin akses ruangan No. {no_tiket} di {nama_ruang} BELUM DAPAT DISETUJUI.\nAlasan: {alasan_penolakan}\n\nSilakan sesuaikan jadwal atau koordinasikan kembali dengan dosen pembimbing.`;
+  `*[IzinLab UNS] PEMBERITAHUAN PENOLAKAN IZIN AKSES*\n\nYth. {nama_mahasiswa},\nPermohonan izin akses ruangan No. {no_tiket} di {nama_ruang} BELUM DAPAT DISETUJUI.\nAlasan: {alasan_penolakan}\n\nSilakan sesuaikan jadwal atau koordinasikan kembali dengan dosen pembimbing.`;
 
 async function verifyPermohonanStatusInDb(
   permohonan: any,
@@ -356,7 +356,7 @@ export async function notifyApprovalAndBroadcast(permohonan: any, verifikatorNam
   if (Array.isArray(permohonan.anggotaLain)) {
     for (const a of permohonan.anggotaLain) {
       if (a.noWa || a.no_wa) {
-        const memberMsg = `*[MahaLab UNS] PERIZINAN RUANG TIM DISETUJUI*\nHalo ${a.nama},\nAnda terdaftar sebagai anggota peminjaman ruang ${permohonan.ruang} oleh ${permohonan.nama} (Tiket: ${noTiket}). Izin telah disetujui resmi oleh ${verifikator}.\nJadwal: ${permohonan.tgl} | ${permohonan.jam}\nSurat: ${linkSurat}`;
+        const memberMsg = `*[IzinLab UNS] PERIZINAN RUANG TIM DISETUJUI*\nHalo ${a.nama},\nAnda terdaftar sebagai anggota peminjaman ruang ${permohonan.ruang} oleh ${permohonan.nama} (Tiket: ${noTiket}). Izin telah disetujui resmi oleh ${verifikator}.\nJadwal: ${permohonan.tgl} | ${permohonan.jam}\nSurat: ${linkSurat}`;
         await sendWablasRaw({
           phone: a.noWa || a.no_wa,
           message: memberMsg,
@@ -463,7 +463,7 @@ export async function notifyReminder15Min(permohonan: any, jamSelesai: string) {
   const results: any[] = [];
 
   if (permohonan.noWa || permohonan.no_wa) {
-    const studentMsg = `*[MahaLab UNS] PENGINGAT SISA WAKTU 15 MENIT*\n\nYth. ${permohonan.nama} (${permohonan.nim}),\nWaktu izin akses ruangan Anda akan berakhir dalam *15 menit* lagi.\n\nNo. Tiket: ${noTiket}\nRuangan: ${permohonan.ruang} (${permohonan.gedung})\nBatas Waktu: ${jamSelesai} WIB\n\nMohon segera merapikan peralatan, mematikan lampu/AC, dan mengembalikan kunci ruangan ke Pos Satpam tepat waktu.`;
+    const studentMsg = `*[IzinLab UNS] PENGINGAT SISA WAKTU 15 MENIT*\n\nYth. ${permohonan.nama} (${permohonan.nim}),\nWaktu izin akses ruangan Anda akan berakhir dalam *15 menit* lagi.\n\nNo. Tiket: ${noTiket}\nRuangan: ${permohonan.ruang} (${permohonan.gedung})\nBatas Waktu: ${jamSelesai} WIB\n\nMohon segera merapikan peralatan, mematikan lampu/AC, dan mengembalikan kunci ruangan ke Pos Satpam tepat waktu.`;
 
     const resStudent = await sendWablasRaw({
       phone: permohonan.noWa || permohonan.no_wa,
@@ -476,7 +476,7 @@ export async function notifyReminder15Min(permohonan: any, jamSelesai: string) {
   }
 
   if (config.groupSatpamId) {
-    const satpamMsg = `*[MahaLab UNS] INFO SISA WAKTU 15 MENIT*\n\nKepada ${config.groupSatpamSapaan},\nPeminjaman ruangan berikut akan berakhir dalam *15 menit*:\n\nTiket: ${noTiket}\nMahasiswa: ${permohonan.nama} (${permohonan.nim})\nRuangan: ${permohonan.ruang} (${permohonan.gedung})\nSelesai: ${jamSelesai} WIB\n\nMohon bersiap untuk serah terima kunci dan proses selesai di sistem.`;
+    const satpamMsg = `*[IzinLab UNS] INFO SISA WAKTU 15 MENIT*\n\nKepada ${config.groupSatpamSapaan},\nPeminjaman ruangan berikut akan berakhir dalam *15 menit*:\n\nTiket: ${noTiket}\nMahasiswa: ${permohonan.nama} (${permohonan.nim})\nRuangan: ${permohonan.ruang} (${permohonan.gedung})\nSelesai: ${jamSelesai} WIB\n\nMohon bersiap untuk serah terima kunci dan proses selesai di sistem.`;
 
     const resSatpam = await sendWablasRaw({
       phone: config.groupSatpamId,
@@ -503,13 +503,13 @@ export async function sendReminderPermohonan(
   let groupMsg = "";
 
   if (type === "h-1") {
-    studentMsg = `*[MahaLab UNS] PENGINGAT H-1 JAM SEGERA SELESAI*\nHalo kak ${permohonan.nama},\nSatu jam lagi waktu izin akses di ruangan *${permohonan.ruang}* akan berakhir (Jadwal: ${permohonan.jam}).\nMohon bersiap merapikan peralatan dan mengosongkan ruangan tepat waktu sesuai batas jam malam kampus.`;
+    studentMsg = `*[IzinLab UNS] PENGINGAT H-1 JAM SEGERA SELESAI*\nHalo kak ${permohonan.nama},\nSatu jam lagi waktu izin akses di ruangan *${permohonan.ruang}* akan berakhir (Jadwal: ${permohonan.jam}).\nMohon bersiap merapikan peralatan dan mengosongkan ruangan tepat waktu sesuai batas jam malam kampus.`;
 
-    groupMsg = `*[MahaLab UNS] PENGINGAT H-1 JAM AKSES RUANGAN*\nKepada ${config.groupSatpamSapaan} & Dosen Pembimbing,\nIzin akses ruang *${permohonan.ruang}* (Tiket: ${noTiket} - PIC: ${permohonan.nama}) akan selesai 1 jam lagi (${permohonan.jam}). Petugas jaga pos dapat bersiap untuk serah terima kunci.`;
+    groupMsg = `*[IzinLab UNS] PENGINGAT H-1 JAM AKSES RUANGAN*\nKepada ${config.groupSatpamSapaan} & Dosen Pembimbing,\nIzin akses ruang *${permohonan.ruang}* (Tiket: ${noTiket} - PIC: ${permohonan.nama}) akan selesai 1 jam lagi (${permohonan.jam}). Petugas jaga pos dapat bersiap untuk serah terima kunci.`;
   } else {
-    studentMsg = `*[MahaLab UNS] PENGINGAT WAKTU AKSES RUANGAN TELAH BERAKHIR*\nYth. ${permohonan.nama},\nWaktu izin akses ruangan *${permohonan.ruang}* telah BERAKHIR saat ini (${permohonan.jam}).\nMohon segera meninggalkan ruangan, memastikan lampu/AC telah dimatikan, dan mengembalikan kunci ke Pos Keamanan Satpam.`;
+    studentMsg = `*[IzinLab UNS] PENGINGAT WAKTU AKSES RUANGAN TELAH BERAKHIR*\nYth. ${permohonan.nama},\nWaktu izin akses ruangan *${permohonan.ruang}* telah BERAKHIR saat ini (${permohonan.jam}).\nMohon segera meninggalkan ruangan, memastikan lampu/AC telah dimatikan, dan mengembalikan kunci ke Pos Keamanan Satpam.`;
 
-    groupMsg = `*[MahaLab UNS] PENGINGAT WAKTU AKSES SELESAI*\nKepada ${config.groupSatpamSapaan},\nWaktu izin akses di *${permohonan.ruang}* (Tiket: ${noTiket} - PIC: ${permohonan.nama}) telah BERAKHIR. Mohon verifikasi pengembalian kunci dan penutupan fasilitas di Pos Satpam.`;
+    groupMsg = `*[IzinLab UNS] PENGINGAT WAKTU AKSES SELESAI*\nKepada ${config.groupSatpamSapaan},\nWaktu izin akses di *${permohonan.ruang}* (Tiket: ${noTiket} - PIC: ${permohonan.nama}) telah BERAKHIR. Mohon verifikasi pengembalian kunci dan penutupan fasilitas di Pos Satpam.`;
   }
 
   const results: any[] = [];
@@ -547,8 +547,8 @@ export async function sendReminderPermohonan(
     if (dosenWa) {
       const dosenMsg =
         type === "h-1"
-          ? `*[MahaLab UNS] PENGINGAT H-1 JAM SELESAI AKSES*\nYth. Bapak/Ibu ${dosenNama},\nIzin akses ruang *${permohonan.ruang}* (Tiket: ${noTiket} - Mahasiswa: ${permohonan.nama}) akan selesai 1 jam lagi (${permohonan.jam}). Mahasiswa diarahkan merapikan fasilitas dan mengembalikan kunci ke Satpam.`
-          : `*[MahaLab UNS] PENGINGAT WAKTU AKSES RUANGAN SELESAI*\nYth. Bapak/Ibu ${dosenNama},\nWaktu izin akses di *${permohonan.ruang}* (Tiket: ${noTiket} - Mahasiswa: ${permohonan.nama}) telah BERAKHIR (${permohonan.jam}). Penggunaan fasilitas dinyatakan selesai.`;
+          ? `*[IzinLab UNS] PENGINGAT H-1 JAM SELESAI AKSES*\nYth. Bapak/Ibu ${dosenNama},\nIzin akses ruang *${permohonan.ruang}* (Tiket: ${noTiket} - Mahasiswa: ${permohonan.nama}) akan selesai 1 jam lagi (${permohonan.jam}). Mahasiswa diarahkan merapikan fasilitas dan mengembalikan kunci ke Satpam.`
+          : `*[IzinLab UNS] PENGINGAT WAKTU AKSES RUANGAN SELESAI*\nYth. Bapak/Ibu ${dosenNama},\nWaktu izin akses di *${permohonan.ruang}* (Tiket: ${noTiket} - Mahasiswa: ${permohonan.nama}) telah BERAKHIR (${permohonan.jam}). Penggunaan fasilitas dinyatakan selesai.`;
 
       const resDosen = await sendWablasRaw({
         phone: dosenWa,

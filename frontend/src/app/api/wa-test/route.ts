@@ -18,7 +18,7 @@ export async function POST(req: Request) {
 
     const testMessage =
       message ||
-      `*[UJI COBA GATEWAY WHATSAPP - UNS MADIUN]*\n\nHalo ${name},\nPesan ini adalah uji coba sinkronisasi WhatsApp Gateway (Wablas API) untuk sistem perizinan MahaLab PASS UNS Kampus Caruban Madiun.\n\nWaktu Kirim: ${new Date().toLocaleString("id-ID")} WIB\nStatus Gateway: TERHUBUNG & AKTIF.`;
+      `*[UJI COBA GATEWAY WHATSAPP - UNS MADIUN]*\n\nHalo ${name},\nPesan ini adalah uji coba sinkronisasi WhatsApp Gateway (Wablas API) untuk sistem perizinan IzinLab PASS UNS Kampus Caruban Madiun.\n\nWaktu Kirim: ${new Date().toLocaleString("id-ID")} WIB\nStatus Gateway: TERHUBUNG & AKTIF.`;
 
     const result = await sendWablasRaw({
       phone: targetPhone,
