@@ -4521,7 +4521,7 @@ export default function LandingPage() {
 
 
 
-                        Maha<span className="text-cyan-600">Lab</span>
+                        Izin<span className="text-cyan-600">Lab</span>
 
 
 
