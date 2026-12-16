@@ -8321,7 +8321,7 @@ export default function LandingPage() {
 
 
 
-            <div className="space-y-8 reveal-init">
+            <div className="space-y-8">
 
 
 
@@ -10265,7 +10265,7 @@ export default function LandingPage() {
 
 
 
-            <div className="overflow-x-auto rounded-2xl border-2 border-slate-200/90 bg-white shadow-sm reveal-init">
+            <div className="overflow-x-auto rounded-2xl border-2 border-slate-200/90 bg-white shadow-sm">
 
 
 
