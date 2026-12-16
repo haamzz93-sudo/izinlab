@@ -8433,7 +8433,18 @@ export default function LandingPage() {
 
 
 
-                      .map((ruang) => {
+                      .map((ruang, idx, arr) => {
+                        const getFloor = (n: string) => {
+                          const u = (n || "").toUpperCase();
+                          const m = u.match(/L\s*(\d+)\s*R\s*\d+/);
+                          if (m) return Number(m[1]);
+                          if (u.includes("TERAS LANTAI 2")) return 0;
+                          if (u.includes("LANTAI 3")) return 3;
+                          if (u.includes("LANTAI 2")) return 2;
+                          if (u.includes("LANTAI 1")) return 1;
+                          return 0;
+                        };
+                        const isNewFloor = idx > 0 && getFloor(ruang.nama) !== getFloor(arr[idx - 1].nama);
 
 
 
@@ -8582,18 +8593,62 @@ export default function LandingPage() {
 
 
                         return (
-
-
-
+                          <React.Fragment key={ruang.id}>
+                            {isNewFloor && getFloor(arr[idx - 1].nama) === 3 && ruang.gedung === "GEDUNG BIRU" && (
+                              <div className="col-span-full rounded-2xl border-2 border-slate-200 bg-white p-3 shadow-xs">
+                                <p className="text-xs font-bold text-slate-700 mb-2">Denah Lantai 3 Gedung Biru</p>
+                                <img
+                                  src="/images/ruangan/denah-l3-gedung-biru.jpg"
+                                  alt="Denah Lantai 3 Gedung Biru"
+                                  className="w-full max-w-2xl mx-auto rounded-xl object-contain"
+                                />
+                              </div>
+                            )}
+                            {isNewFloor && getFloor(arr[idx - 1].nama) === 2 && ruang.gedung === "GEDUNG BIRU" && (
+                              <div className="col-span-full rounded-2xl border-2 border-slate-200 bg-white p-3 shadow-xs">
+                                <p className="text-xs font-bold text-slate-700 mb-2">Denah Lantai 2 Gedung Biru</p>
+                                <img
+                                  src="/images/ruangan/denah-l2-gedung-biru.jpg"
+                                  alt="Denah Lantai 2 Gedung Biru"
+                                  className="w-full max-w-2xl mx-auto rounded-xl object-contain"
+                                />
+                              </div>
+                            )}
+                            {isNewFloor && getFloor(arr[idx - 1].nama) === 1 && ruang.gedung === "GEDUNG BIRU" && (
+                              <div className="col-span-full rounded-2xl border-2 border-slate-200 bg-white p-3 shadow-xs">
+                                <p className="text-xs font-bold text-slate-700 mb-2">Denah Lantai 1 Gedung Biru</p>
+                                <img
+                                  src="/images/ruangan/denah-l1-gedung-biru.jpg"
+                                  alt="Denah Lantai 1 Gedung Biru"
+                                  className="w-full max-w-2xl mx-auto rounded-xl object-contain"
+                                />
+                              </div>
+                            )}
+                            {isNewFloor && getFloor(arr[idx - 1].nama) === 3 && ruang.gedung === "GEDUNG OREN" && (
+                              <div className="col-span-full rounded-2xl border-2 border-amber-200 bg-white p-3 shadow-xs">
+                                <p className="text-xs font-bold text-amber-800 mb-2">Denah Lantai 3 Gedung Oren</p>
+                                <img
+                                  src="/images/ruangan/denah-l3-gedung-oren.jpg"
+                                  alt="Denah Lantai 3 Gedung Oren"
+                                  className="w-full max-w-2xl mx-auto rounded-xl object-contain"
+                                />
+                              </div>
+                            )}
+                            {isNewFloor && getFloor(arr[idx - 1].nama) === 2 && ruang.gedung === "GEDUNG OREN" && (
+                              <div className="col-span-full rounded-2xl border-2 border-amber-200 bg-white p-3 shadow-xs">
+                                <p className="text-xs font-bold text-amber-800 mb-2">Denah Lantai 2 Gedung Oren</p>
+                                <img
+                                  src="/images/ruangan/denah-l2-gedung-oren.jpg"
+                                  alt="Denah Lantai 2 Gedung Oren"
+                                  className="w-full max-w-2xl mx-auto rounded-xl object-contain"
+                                />
+                              </div>
+                            )}
                           <div
 
 
 
-                            key={ruang.id}
-
-
-
-                            className={`rounded-2xl p-4.5 space-y-3 transition-all flex flex-col justify-between group border-2 ${
+                            className={`rounded-2xl p-4.5 space-y-3 transition-all flex flex-col justify-between group border-2 ${isNewFloor ? "sm:col-start-1 " : ""}${
 
 
 
@@ -8815,13 +8870,44 @@ export default function LandingPage() {
 
                                 <h4 title={ruang.nama} className="font-heading font-black text-sm text-slate-950 group-hover:text-blue-950 transition-colors truncate">
 
-
-
                                   {ruang.nama}
 
-
-
                                 </h4>
+                                {(() => {
+                                  const CARD_COVERS: Record<string, string> = {
+                                    "L3R1 Aula 1": "/images/ruangan/aula-timur-tefa/cover.jpg",
+                                    "L3R2 Aula 2": "/images/ruangan/aula-barat-utama/cover.jpg",
+                                    "L2R1 Ruang Dosen TI": "/images/ruangan/l2r1-ruang-dosen-ti/cover.jpg",
+                                    "L2 R2 Lab AI": "/images/ruangan/l2-r2-lab-ai/cover.jpg",
+                                    "L2R3 Lab Multimedia": "/images/ruangan/l2r3-lab-multimedia/cover.jpg",
+                                    "L2R4 Lab Mikrokontroller": "/images/ruangan/l2r4-lab-mikrokontroler/cover.jpg",
+                                    "L1R1 Lab 3 THP (Lab Produksi)": "/images/ruangan/l1r1-lab-3-thp/cover.jpg",
+                                    "L1R2 Lab 2 THP (Lab Pengembangan)": "/images/ruangan/l1r2-lab-2-thp/cover.jpg",
+                                    "L1R3 Ruang Meeting / Pertemuan": "/images/ruangan/l1r3-ruang-meeting/cover.jpg",
+                                    "L1R4 Ruang Hima / Laktasi": "/images/ruangan/l1r4-ruang-hima/cover.jpg",
+                                    "L3R1 Kelas Umum": "/images/ruangan/l3r1-kelas-umum/cover.jpg",
+                                    "L3R2 Kelas Umum": "/images/ruangan/l3r2-kelas-umum/cover.jpg",
+                                    "L3R3 Kelas Umum": "/images/ruangan/l3r3-kelas-umum/cover.jpg",
+                                    "L3R4 Kelas Umum": "/images/ruangan/l3r4-kelas-umum/cover.jpg",
+                                    "L2R2 Lab Kom1 (Akutansi)": "/images/ruangan/l2r2-lab-kom1/cover.jpg",
+                                    "L2R3 Ruang Kelas": "/images/ruangan/l2r3-ruang-kelas/cover.jpg",
+                                    "L2R4 Kantor": "/images/ruangan/l2r4-kantor/cover.jpg",
+                                    "L1R1 Mushola": "/images/ruangan/l1r1-mushola/cover.jpg",
+                                    "L1R3 Perpustakaan": "/images/ruangan/l1r3-perpustakaan/cover.jpg",
+                                    "L1R4 Lab 1 THP (Lab Analisis)": "/images/ruangan/l1r4-lab-1-thp/cover.jpg",
+                                  };
+                                  const coverSrc = CARD_COVERS[ruang.nama];
+                                  if (!coverSrc) return null;
+                                  return (
+                                    <div className="mt-2 rounded-xl overflow-hidden border border-slate-200 aspect-video bg-slate-100">
+                                      <img
+                                        src={coverSrc}
+                                        alt={ruang.nama}
+                                        className="w-full h-full object-cover"
+                                      />
+                                    </div>
+                                  );
+                                })()}
 
 
 
@@ -9121,7 +9207,7 @@ export default function LandingPage() {
 
 
 
-                              ) : (
+                              ) : !["l2r1 ruang dosen ti", "l1r3 ruang meeting / pertemuan", "l1r4 ruang hima / laktasi", "teras lantai 2", "belakang gedung biru"].includes(ruang.nama.toLowerCase().trim()) ? (
 
 
 
@@ -9157,7 +9243,7 @@ export default function LandingPage() {
 
 
 
-                              )}
+                              ) : null}
 
 
 
@@ -9166,6 +9252,17 @@ export default function LandingPage() {
 
 
                           </div>
+                          {idx === arr.length - 1 && ruang.gedung === "GEDUNG OREN" && (
+                            <div className="col-span-full rounded-2xl border-2 border-amber-200 bg-white p-3 shadow-xs">
+                              <p className="text-xs font-bold text-amber-800 mb-2">Denah Lantai 1 Gedung Oren</p>
+                              <img
+                                src="/images/ruangan/denah-l1-gedung-oren.jpg"
+                                alt="Denah Lantai 1 Gedung Oren"
+                                className="w-full max-w-2xl mx-auto rounded-xl object-contain"
+                              />
+                            </div>
+                          )}
+                          </React.Fragment>
 
 
 
@@ -9301,7 +9398,18 @@ export default function LandingPage() {
 
 
 
-                      .map((ruang) => {
+                      .map((ruang, idx, arr) => {
+                        const getFloor = (n: string) => {
+                          const u = (n || "").toUpperCase();
+                          const m = u.match(/L\s*(\d+)\s*R\s*\d+/);
+                          if (m) return Number(m[1]);
+                          if (u.includes("TERAS LANTAI 2")) return 0;
+                          if (u.includes("LANTAI 3")) return 3;
+                          if (u.includes("LANTAI 2")) return 2;
+                          if (u.includes("LANTAI 1")) return 1;
+                          return 0;
+                        };
+                        const isNewFloor = idx > 0 && getFloor(ruang.nama) !== getFloor(arr[idx - 1].nama);
 
 
 
@@ -9450,18 +9558,62 @@ export default function LandingPage() {
 
 
                         return (
-
-
-
+                          <React.Fragment key={ruang.id}>
+                            {isNewFloor && getFloor(arr[idx - 1].nama) === 3 && ruang.gedung === "GEDUNG BIRU" && (
+                              <div className="col-span-full rounded-2xl border-2 border-slate-200 bg-white p-3 shadow-xs">
+                                <p className="text-xs font-bold text-slate-700 mb-2">Denah Lantai 3 Gedung Biru</p>
+                                <img
+                                  src="/images/ruangan/denah-l3-gedung-biru.jpg"
+                                  alt="Denah Lantai 3 Gedung Biru"
+                                  className="w-full max-w-2xl mx-auto rounded-xl object-contain"
+                                />
+                              </div>
+                            )}
+                            {isNewFloor && getFloor(arr[idx - 1].nama) === 2 && ruang.gedung === "GEDUNG BIRU" && (
+                              <div className="col-span-full rounded-2xl border-2 border-slate-200 bg-white p-3 shadow-xs">
+                                <p className="text-xs font-bold text-slate-700 mb-2">Denah Lantai 2 Gedung Biru</p>
+                                <img
+                                  src="/images/ruangan/denah-l2-gedung-biru.jpg"
+                                  alt="Denah Lantai 2 Gedung Biru"
+                                  className="w-full max-w-2xl mx-auto rounded-xl object-contain"
+                                />
+                              </div>
+                            )}
+                            {isNewFloor && getFloor(arr[idx - 1].nama) === 1 && ruang.gedung === "GEDUNG BIRU" && (
+                              <div className="col-span-full rounded-2xl border-2 border-slate-200 bg-white p-3 shadow-xs">
+                                <p className="text-xs font-bold text-slate-700 mb-2">Denah Lantai 1 Gedung Biru</p>
+                                <img
+                                  src="/images/ruangan/denah-l1-gedung-biru.jpg"
+                                  alt="Denah Lantai 1 Gedung Biru"
+                                  className="w-full max-w-2xl mx-auto rounded-xl object-contain"
+                                />
+                              </div>
+                            )}
+                            {isNewFloor && getFloor(arr[idx - 1].nama) === 3 && ruang.gedung === "GEDUNG OREN" && (
+                              <div className="col-span-full rounded-2xl border-2 border-amber-200 bg-white p-3 shadow-xs">
+                                <p className="text-xs font-bold text-amber-800 mb-2">Denah Lantai 3 Gedung Oren</p>
+                                <img
+                                  src="/images/ruangan/denah-l3-gedung-oren.jpg"
+                                  alt="Denah Lantai 3 Gedung Oren"
+                                  className="w-full max-w-2xl mx-auto rounded-xl object-contain"
+                                />
+                              </div>
+                            )}
+                            {isNewFloor && getFloor(arr[idx - 1].nama) === 2 && ruang.gedung === "GEDUNG OREN" && (
+                              <div className="col-span-full rounded-2xl border-2 border-amber-200 bg-white p-3 shadow-xs">
+                                <p className="text-xs font-bold text-amber-800 mb-2">Denah Lantai 2 Gedung Oren</p>
+                                <img
+                                  src="/images/ruangan/denah-l2-gedung-oren.jpg"
+                                  alt="Denah Lantai 2 Gedung Oren"
+                                  className="w-full max-w-2xl mx-auto rounded-xl object-contain"
+                                />
+                              </div>
+                            )}
                           <div
 
 
 
-                            key={ruang.id}
-
-
-
-                            className={`rounded-2xl p-4.5 space-y-3 transition-all flex flex-col justify-between group border-2 ${
+                            className={`rounded-2xl p-4.5 space-y-3 transition-all flex flex-col justify-between group border-2 ${isNewFloor ? "sm:col-start-1 " : ""}${
 
 
 
@@ -9690,6 +9842,31 @@ export default function LandingPage() {
 
 
                                 </h4>
+                                {(() => {
+                                  const CARD_COVERS: Record<string, string> = {
+                                    "L3R1 Kelas Umum": "/images/ruangan/l3r1-kelas-umum/cover.jpg",
+                                    "L3R2 Kelas Umum": "/images/ruangan/l3r2-kelas-umum/cover.jpg",
+                                    "L3R3 Kelas Umum": "/images/ruangan/l3r3-kelas-umum/cover.jpg",
+                                    "L3R4 Kelas Umum": "/images/ruangan/l3r4-kelas-umum/cover.jpg",
+                                    "L2R2 Lab Kom1 (Akutansi)": "/images/ruangan/l2r2-lab-kom1/cover.jpg",
+                                    "L2R3 Ruang Kelas": "/images/ruangan/l2r3-ruang-kelas/cover.jpg",
+                                    "L2R4 Kantor": "/images/ruangan/l2r4-kantor/cover.jpg",
+                                    "L1R1 Mushola": "/images/ruangan/l1r1-mushola/cover.jpg",
+                                    "L1R3 Perpustakaan": "/images/ruangan/l1r3-perpustakaan/cover.jpg",
+                                    "L1R4 Lab 1 THP (Lab Analisis)": "/images/ruangan/l1r4-lab-1-thp/cover.jpg",
+                                  };
+                                  const coverSrc = CARD_COVERS[ruang.nama];
+                                  if (!coverSrc) return null;
+                                  return (
+                                    <div className="mt-2 rounded-xl overflow-hidden border border-slate-200 aspect-video bg-slate-100">
+                                      <img
+                                        src={coverSrc}
+                                        alt={ruang.nama}
+                                        className="w-full h-full object-cover"
+                                      />
+                                    </div>
+                                  );
+                                })()}
 
 
 
@@ -9989,7 +10166,7 @@ export default function LandingPage() {
 
 
 
-                              ) : (
+                              ) : !["l2r1 ruang dosen akuntansi", "l2r4 kantor", "l1r1 mushola", "l1r2 ruang administrasi"].includes(ruang.nama.toLowerCase().trim()) ? (
 
 
 
@@ -10025,7 +10202,7 @@ export default function LandingPage() {
 
 
 
-                              )}
+                              ) : null}
 
 
 
@@ -10034,6 +10211,17 @@ export default function LandingPage() {
 
 
                           </div>
+                          {idx === arr.length - 1 && ruang.gedung === "GEDUNG OREN" && (
+                            <div className="col-span-full rounded-2xl border-2 border-amber-200 bg-white p-3 shadow-xs">
+                              <p className="text-xs font-bold text-amber-800 mb-2">Denah Lantai 1 Gedung Oren</p>
+                              <img
+                                src="/images/ruangan/denah-l1-gedung-oren.jpg"
+                                alt="Denah Lantai 1 Gedung Oren"
+                                className="w-full max-w-2xl mx-auto rounded-xl object-contain"
+                              />
+                            </div>
+                          )}
+                          </React.Fragment>
 
 
 
@@ -11120,15 +11308,41 @@ export default function LandingPage() {
 
               {(() => {
                 const ROOM_PHOTOS: Record<string, string[]> = {
-                  "L3R2 Aula Barat / Utama": [
+  "L2R2 Lab Kom1 (Akutansi)": [
+    "/images/ruangan/l2r2-lab-kom1/1.jpg",
+    "/images/ruangan/l2r2-lab-kom1/2.jpg",
+    "/images/ruangan/l2r2-lab-kom1/3.jpg",
+  ],
+  "L1R1 Mushola": [
+    "/images/ruangan/l1r1-mushola/1.jpg",
+    "/images/ruangan/l1r1-mushola/2.jpg",
+    "/images/ruangan/l1r1-mushola/3.jpg",
+  ],
+  "L1R4 Lab 1 THP (Lab Analisis)": [
+    "/images/ruangan/l1r4-lab-1-thp/1.jpg",
+    "/images/ruangan/l1r4-lab-1-thp/2.jpg",
+    "/images/ruangan/l1r4-lab-1-thp/3.jpg",
+  ],
+  "L1R4 Ruang Hima / Laktasi": [
+    "/images/ruangan/l1r4-ruang-hima/1.jpg",
+    "/images/ruangan/l1r4-ruang-hima/2.jpg",
+    "/images/ruangan/l1r4-ruang-hima/3.jpg",
+  ],
+                  "L3R2 Aula 2": [
                     "/images/ruangan/aula-barat-utama/1.jpg",
                     "/images/ruangan/aula-barat-utama/2.jpg",
                     "/images/ruangan/aula-barat-utama/3.jpg",
                   ],
-                  "L3R1 Aula Timur / TEFA": [
+                  "L3R1 Aula 1": [
                     "/images/ruangan/aula-timur-tefa/1.jpg",
                     "/images/ruangan/aula-timur-tefa/2.jpg",
                     "/images/ruangan/aula-timur-tefa/3.jpg",
+                  ],
+                  "L2R1 Ruang Dosen TI": [
+                    "/images/ruangan/l2r1-ruang-dosen-ti/cover.jpg",
+                    "/images/ruangan/l2r1-ruang-dosen-ti/1.jpg",
+                    "/images/ruangan/l2r1-ruang-dosen-ti/2.jpg",
+                    "/images/ruangan/l2r1-ruang-dosen-ti/3.jpg",
                   ],
                   "L2 R2 Lab AI": [
                     "/images/ruangan/l2-r2-lab-ai/1.jpg",
@@ -11154,6 +11368,11 @@ export default function LandingPage() {
                     "/images/ruangan/l1r2-lab-2-thp/1.jpg",
                     "/images/ruangan/l1r2-lab-2-thp/2.jpg",
                     "/images/ruangan/l1r2-lab-2-thp/3.jpg",
+                  ],
+                  "L1R3 Ruang Meeting / Pertemuan": [
+                    "/images/ruangan/l1r3-ruang-meeting/1.jpg",
+                    "/images/ruangan/l1r3-ruang-meeting/2.jpg",
+                    "/images/ruangan/l1r3-ruang-meeting/3.jpg",
                   ],
                   "L1R4 Lab 1 THP (Lab Analisis)": [
                     "/images/ruangan/l1r4-lab-1-thp/1.jpg",

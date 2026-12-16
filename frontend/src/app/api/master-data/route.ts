@@ -262,6 +262,113 @@ export async function GET() {
       });
     }
 
+    const hasL2R1Akuntansi = formattedRuangans.some((r) => (r.nama || "").toLowerCase().trim() === "l2r1 ruang dosen akuntansi");
+    if (!hasL2R1Akuntansi) {
+      formattedRuangans.push({
+        id: nextSyntheticId++,
+        nama: "L2R1 Ruang Dosen Akuntansi",
+        gedung: "GEDUNG OREN",
+        kategori: "ruang",
+        kursi: 12,
+        meja: 6,
+        fasilitas: ["AC", "Meja & Kursi Dosen", "Koneksi Wi-Fi UNS SSO", "Stopkontak"],
+        verifikator_default: "Dosen Pembimbing HIMA",
+        status: "tersedia",
+        cctv: null,
+      });
+    }
+
+    const hasL2R4Kantor = formattedRuangans.some((r) => (r.nama || "").toLowerCase().trim() === "l2r4 kantor");
+    if (!hasL2R4Kantor) {
+      formattedRuangans.push({
+        id: nextSyntheticId++,
+        nama: "L2R4 Kantor",
+        gedung: "GEDUNG OREN",
+        kategori: "ruang",
+        kursi: 10,
+        meja: 5,
+        fasilitas: ["AC", "Meja & Kursi Kerja", "Koneksi Wi-Fi UNS SSO", "Stopkontak"],
+        verifikator_default: "Dosen Pembimbing HIMA",
+        status: "tersedia",
+        cctv: null,
+      });
+    }
+
+    const hasL1R1Mushola = formattedRuangans.some((r) => (r.nama || "").toLowerCase().trim() === "l1r1 mushola");
+    if (!hasL1R1Mushola) {
+      formattedRuangans.push({
+        id: nextSyntheticId++,
+        nama: "L1R1 Mushola",
+        gedung: "GEDUNG OREN",
+        kategori: "ruang",
+        kursi: 0,
+        meja: 0,
+        fasilitas: ["Karpet Sholat", "Tempat Wudhu", "AC / Kipas Angin", "Perlengkapan Ibadah"],
+        verifikator_default: "Dosen Pembimbing HIMA",
+        status: "tersedia",
+        cctv: null,
+      });
+    }
+
+    const hasL1R2Admin = formattedRuangans.some((r) => (r.nama || "").toLowerCase().trim() === "l1r2 ruang administrasi");
+    if (!hasL1R2Admin) {
+      formattedRuangans.push({
+        id: nextSyntheticId++,
+        nama: "L1R2 Ruang Administrasi",
+        gedung: "GEDUNG OREN",
+        kategori: "ruang",
+        kursi: 8,
+        meja: 4,
+        fasilitas: ["AC", "Meja Pelayanan", "Koneksi Wi-Fi UNS SSO", "Stopkontak"],
+        verifikator_default: "Dosen Pembimbing HIMA",
+        status: "tersedia",
+        cctv: null,
+      });
+    }
+
+    const hasL1R3Perpus = formattedRuangans.some((r) => (r.nama || "").toLowerCase().trim() === "l1r3 perpustakaan");
+    if (!hasL1R3Perpus) {
+      formattedRuangans.push({
+        id: nextSyntheticId++,
+        nama: "L1R3 Perpustakaan",
+        gedung: "GEDUNG OREN",
+        kategori: "ruang",
+        kursi: 20,
+        meja: 6,
+        fasilitas: ["Rak Buku & Referensi", "Meja Baca", "AC", "Koneksi Wi-Fi UNS SSO"],
+        verifikator_default: "Dosen Pembimbing HIMA",
+        status: "tersedia",
+        cctv: null,
+      });
+    }
+
+    const getRoomSortWeight = (nama: string) => {
+      const upper = (nama || "").toUpperCase();
+      const match = upper.match(/L\s*(\d+)\s*R\s*(\d+)/);
+      if (match) {
+        return { floor: Number(match[1]), room: Number(match[2]) };
+      }
+      if (upper.includes("TERAS LANTAI 2")) return { floor: 0, room: 98 };
+      if (upper.includes("LANTAI 3")) return { floor: 3, room: 99 };
+      if (upper.includes("LANTAI 2")) return { floor: 2, room: 99 };
+      if (upper.includes("LANTAI 1")) return { floor: 1, room: 99 };
+      return { floor: 0, room: 99 };
+    };
+
+    formattedRuangans.sort((a, b) => {
+      const ga = a.gedung === "GEDUNG BIRU" ? 0 : 1;
+      const gb = b.gedung === "GEDUNG BIRU" ? 0 : 1;
+      if (ga !== gb) return ga - gb;
+      const wa = getRoomSortWeight(a.nama);
+      const wb = getRoomSortWeight(b.nama);
+      if (wb.floor !== wa.floor) return wb.floor - wa.floor;
+      if ((wa.floor === 2 || wa.floor === 1) && ga === 0) {
+        return wb.room - wa.room;
+      }
+      if (wa.room !== wb.room) return wa.room - wb.room;
+      return (Number(a.id) || 0) - (Number(b.id) || 0);
+    });
+
     return NextResponse.json({
       success: true,
       ruangans: formattedRuangans,
@@ -302,6 +409,33 @@ export async function POST(req: Request) {
       [nama, gedung, kategori || "lab", kursi || 30, meja || 15, fasJson, verifikator_default || "Dosen Pembimbing TA"]
     );
 
+    const getRoomSortWeight = (nama: string) => {
+      const upper = (nama || "").toUpperCase();
+      const match = upper.match(/L\s*(\d+)\s*R\s*(\d+)/);
+      if (match) {
+        return { floor: Number(match[1]), room: Number(match[2]) };
+      }
+      if (upper.includes("TERAS LANTAI 2")) return { floor: 0, room: 98 };
+      if (upper.includes("LANTAI 3")) return { floor: 3, room: 99 };
+      if (upper.includes("LANTAI 2")) return { floor: 2, room: 99 };
+      if (upper.includes("LANTAI 1")) return { floor: 1, room: 99 };
+      return { floor: 0, room: 99 };
+    };
+
+    formattedRuangans.sort((a, b) => {
+      const ga = a.gedung === "GEDUNG BIRU" ? 0 : 1;
+      const gb = b.gedung === "GEDUNG BIRU" ? 0 : 1;
+      if (ga !== gb) return ga - gb;
+      const wa = getRoomSortWeight(a.nama);
+      const wb = getRoomSortWeight(b.nama);
+      if (wb.floor !== wa.floor) return wb.floor - wa.floor;
+      if ((wa.floor === 2 || wa.floor === 1) && ga === 0) {
+        return wb.room - wa.room;
+      }
+      if (wa.room !== wb.room) return wa.room - wb.room;
+      return (Number(a.id) || 0) - (Number(b.id) || 0);
+    });
+
     return NextResponse.json({
       success: true,
       message: `Ruangan ${nama} (${gedung}) berhasil ditambahkan ke database MySQL.`,
@@ -339,6 +473,33 @@ export async function PUT(req: Request) {
       [nama, gedung, kategori || "ruang", kursi || 30, meja || 15, fasJson, verifikator_default || "Dosen Pembimbing HIMA", id]
     );
 
+    const getRoomSortWeight = (nama: string) => {
+      const upper = (nama || "").toUpperCase();
+      const match = upper.match(/L\s*(\d+)\s*R\s*(\d+)/);
+      if (match) {
+        return { floor: Number(match[1]), room: Number(match[2]) };
+      }
+      if (upper.includes("TERAS LANTAI 2")) return { floor: 0, room: 98 };
+      if (upper.includes("LANTAI 3")) return { floor: 3, room: 99 };
+      if (upper.includes("LANTAI 2")) return { floor: 2, room: 99 };
+      if (upper.includes("LANTAI 1")) return { floor: 1, room: 99 };
+      return { floor: 0, room: 99 };
+    };
+
+    formattedRuangans.sort((a, b) => {
+      const ga = a.gedung === "GEDUNG BIRU" ? 0 : 1;
+      const gb = b.gedung === "GEDUNG BIRU" ? 0 : 1;
+      if (ga !== gb) return ga - gb;
+      const wa = getRoomSortWeight(a.nama);
+      const wb = getRoomSortWeight(b.nama);
+      if (wb.floor !== wa.floor) return wb.floor - wa.floor;
+      if ((wa.floor === 2 || wa.floor === 1) && ga === 0) {
+        return wb.room - wa.room;
+      }
+      if (wa.room !== wb.room) return wa.room - wb.room;
+      return (Number(a.id) || 0) - (Number(b.id) || 0);
+    });
+
     return NextResponse.json({
       success: true,
       message: `Perubahan fasilitas ruangan ${nama} berhasil disimpan ke database.`,
@@ -358,11 +519,65 @@ export async function DELETE(req: Request) {
     const { searchParams } = new URL(req.url);
     const id = searchParams.get("id");
     if (!id) {
-      return NextResponse.json({ success: false, message: "ID ruangan diperlukan." }, { status: 400 });
+      const getRoomSortWeight = (nama: string) => {
+      const upper = (nama || "").toUpperCase();
+      const match = upper.match(/L\s*(\d+)\s*R\s*(\d+)/);
+      if (match) {
+        return { floor: Number(match[1]), room: Number(match[2]) };
+      }
+      if (upper.includes("TERAS LANTAI 2")) return { floor: 0, room: 98 };
+      if (upper.includes("LANTAI 3")) return { floor: 3, room: 99 };
+      if (upper.includes("LANTAI 2")) return { floor: 2, room: 99 };
+      if (upper.includes("LANTAI 1")) return { floor: 1, room: 99 };
+      return { floor: 0, room: 99 };
+    };
+
+    formattedRuangans.sort((a, b) => {
+      const ga = a.gedung === "GEDUNG BIRU" ? 0 : 1;
+      const gb = b.gedung === "GEDUNG BIRU" ? 0 : 1;
+      if (ga !== gb) return ga - gb;
+      const wa = getRoomSortWeight(a.nama);
+      const wb = getRoomSortWeight(b.nama);
+      if (wb.floor !== wa.floor) return wb.floor - wa.floor;
+      if ((wa.floor === 2 || wa.floor === 1) && ga === 0) {
+        return wb.room - wa.room;
+      }
+      if (wa.room !== wb.room) return wa.room - wb.room;
+      return (Number(a.id) || 0) - (Number(b.id) || 0);
+    });
+
+    return NextResponse.json({ success: false, message: "ID ruangan diperlukan." }, { status: 400 });
     }
 
     const db = getDbPool();
     await db.query(`DELETE FROM ruangans WHERE id = ?`, [id]);
+
+    const getRoomSortWeight = (nama: string) => {
+      const upper = (nama || "").toUpperCase();
+      const match = upper.match(/L\s*(\d+)\s*R\s*(\d+)/);
+      if (match) {
+        return { floor: Number(match[1]), room: Number(match[2]) };
+      }
+      if (upper.includes("TERAS LANTAI 2")) return { floor: 0, room: 98 };
+      if (upper.includes("LANTAI 3")) return { floor: 3, room: 99 };
+      if (upper.includes("LANTAI 2")) return { floor: 2, room: 99 };
+      if (upper.includes("LANTAI 1")) return { floor: 1, room: 99 };
+      return { floor: 0, room: 99 };
+    };
+
+    formattedRuangans.sort((a, b) => {
+      const ga = a.gedung === "GEDUNG BIRU" ? 0 : 1;
+      const gb = b.gedung === "GEDUNG BIRU" ? 0 : 1;
+      if (ga !== gb) return ga - gb;
+      const wa = getRoomSortWeight(a.nama);
+      const wb = getRoomSortWeight(b.nama);
+      if (wb.floor !== wa.floor) return wb.floor - wa.floor;
+      if ((wa.floor === 2 || wa.floor === 1) && ga === 0) {
+        return wb.room - wa.room;
+      }
+      if (wa.room !== wb.room) return wa.room - wb.room;
+      return (Number(a.id) || 0) - (Number(b.id) || 0);
+    });
 
     return NextResponse.json({
       success: true,
