@@ -2170,7 +2170,7 @@ function RuangkuDashboardContent() {
 
 
 
-    const savedTheme = localStorage.getItem("mahalab_theme");
+    const savedTheme = localStorage.getItem("IzinLab_theme");
 
 
 
@@ -2206,7 +2206,7 @@ function RuangkuDashboardContent() {
 
 
 
-      localStorage.setItem("mahalab_theme", next ? "dark" : "light");
+      localStorage.setItem("IzinLab_theme", next ? "dark" : "light");
 
 
 
@@ -2863,7 +2863,7 @@ function RuangkuDashboardContent() {
 
 
 
-      localStorage.setItem("mahalab_permohonan_list", JSON.stringify(permohonanList));
+      localStorage.setItem("IzinLab_permohonan_list", JSON.stringify(permohonanList));
 
 
 
@@ -2891,7 +2891,7 @@ function RuangkuDashboardContent() {
 
 
 
-      localStorage.setItem("mahalab_wa_logs", JSON.stringify(waLogs));
+      localStorage.setItem("IzinLab_wa_logs", JSON.stringify(waLogs));
 
 
 
