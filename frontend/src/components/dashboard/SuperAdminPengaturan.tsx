@@ -83,7 +83,7 @@ const DEFAULT_PENGATURAN: PengaturanPortal = {
   hero_tagline: "IzinLab UNS • Sistem Perizinan Akses Lab & Ruangan",
   hero_description:
     "Portal resmi mahasiswa Kampus Caruban Madiun untuk perizinan penggunaan laboratorium praktikum, riset TA, dan kegiatan HIMA di luar jam kuliah dengan verifikasi dosen dan notifikasi otomatis ke WAG Satpam.",
-  logo_url: "/images/mahalab_logo.png",
+  logo_url: "/images/izinlab_logo.png",
   logo_institusi_url: "/images/logo_uns_transparent.png",
   hero_banner_image: "/images/hero_slide3.jpg",
   banner_public_url: "/hero/caruban_faculty.jpg",
@@ -1662,11 +1662,11 @@ export default function SuperAdminPengaturan({
                   <div className="flex items-center gap-3">
                     <div className="size-12 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center p-1 shrink-0 overflow-hidden">
                       <img
-                        src={config.logo_url || "/images/mahalab_logo.png"}
+                        src={config.logo_url || "/images/izinlab_logo.png"}
                         alt="Preview Logo IzinLab"
                         className="max-h-full max-w-full object-contain"
                         onError={(e) => {
-                          (e.target as HTMLElement).setAttribute("src", "/images/mahalab_logo.png");
+                          (e.target as HTMLElement).setAttribute("src", "/images/izinlab_logo.png");
                         }}
                       />
                     </div>
@@ -1701,7 +1701,7 @@ export default function SuperAdminPengaturan({
                     type="text"
                     value={config.logo_url}
                     onChange={(e) => setConfig({ ...config, logo_url: e.target.value })}
-                    placeholder="/images/mahalab_logo.png"
+                    placeholder="/images/izinlab_logo.png"
                     className="w-full h-9 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 text-xs font-mono"
                   />
                 </div>

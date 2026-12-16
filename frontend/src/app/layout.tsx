@@ -31,11 +31,11 @@ export const metadata: Metadata = {
   description: "Portal mandiri pengajuan izin penggunaan laboratorium dan ruang kuliah mahasiswa di luar jam perkuliahan reguler UNS Kampus Madiun.",
   icons: {
     icon: [
-      { url: "/images/mahalab_logo.png", type: "image/png" },
+      { url: "/images/izinlab_logo.png", type: "image/png" },
       { url: "/icon.png", type: "image/png" },
     ],
-    shortcut: "/images/mahalab_logo.png",
-    apple: "/images/mahalab_logo.png",
+    shortcut: "/images/izinlab_logo.png",
+    apple: "/images/izinlab_logo.png",
   },
 };
 
@@ -51,9 +51,9 @@ export default function RootLayout({
       className={`${montserrat.variable} ${plusJakarta.variable} scroll-smooth`}
     >
       <head>
-        <link rel="icon" type="image/png" href="/images/mahalab_logo.png" />
-        <link rel="shortcut icon" href="/images/mahalab_logo.png" />
-        <link rel="apple-touch-icon" href="/images/mahalab_logo.png" />
+        <link rel="icon" type="image/png" href="/images/izinlab_logo.png" />
+        <link rel="shortcut icon" href="/images/izinlab_logo.png" />
+        <link rel="apple-touch-icon" href="/images/izinlab_logo.png" />
       </head>
       <body className="min-h-screen flex flex-col bg-white text-slate-900 antialiased selection:bg-blue-900 selection:text-white">
         {children}

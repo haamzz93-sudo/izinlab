@@ -1412,7 +1412,7 @@ export default function LandingPage() {
 
 
 
-    logo_url: "/images/mahalab_logo.png",
+    logo_url: "/images/izinlab_logo.png",
 
 
 
@@ -1604,7 +1604,7 @@ export default function LandingPage() {
 
 
 
-            logo_url: s.logoUrl || "/images/mahalab_logo.png",
+            logo_url: s.logoUrl || "/images/izinlab_logo.png",
 
 
 
@@ -4485,7 +4485,7 @@ export default function LandingPage() {
 
 
 
-                    src={portalSettings?.logo_url || "/images/mahalab_logo.png"}
+                    src={portalSettings?.logo_url || "/images/izinlab_logo.png"}
 
 
 
@@ -5185,7 +5185,7 @@ export default function LandingPage() {
 
 
 
-              src={portalSettings?.logo_url || "/images/mahalab_logo.png"}
+              src={portalSettings?.logo_url || "/images/izinlab_logo.png"}
 
 
 
@@ -11972,7 +11972,7 @@ export default function LandingPage() {
 
 
 
-                  src={portalSettings?.logo_url || "/images/mahalab_logo.png"}
+                  src={portalSettings?.logo_url || "/images/izinlab_logo.png"}
 
 
 

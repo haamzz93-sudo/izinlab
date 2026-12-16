@@ -129,7 +129,7 @@ export async function GET() {
         heroTagline: row.hero_tagline || "IzinLab UNS • Sistem Perizinan Akses Lab & Ruangan",
         heroTitle: row.hero_title || "Izin Riset, Lab & Fasilitas Mandiri Mahasiswa",
         heroDescription: row.hero_description || "Portal resmi mahasiswa Kampus Caruban Madiun untuk perizinan penggunaan laboratorium praktikum, riset TA, dan kegiatan HIMA di luar jam kuliah dengan verifikasi dosen dan notifikasi otomatis ke WAG Satpam.",
-        logoUrl: row.logo_url || "/images/mahalab_logo.png",
+        logoUrl: row.logo_url || "/images/izinlab_logo.png",
         logoInstitusiUrl: row.logo_institusi_url || "/images/logo_uns_transparent.png",
         heroBannerImage: row.hero_banner_image || "/images/hero_slide3.jpg",
         statLabCount: row.stat_lab_count || "15 Lab & Riset",

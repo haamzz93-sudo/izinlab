@@ -283,7 +283,7 @@ export default function Sidebar({
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="relative size-9 bg-gradient-to-br from-blue-950 to-blue-900 p-1 rounded-xl shrink-0 flex items-center justify-center border border-white/20 shadow-[0_4px_12px_rgba(23,37,84,0.3)]">
                     <Image
-                      src="/images/mahalab_logo.png"
+                      src="/images/izinlab_logo.png"
                       alt="IzinLab PASS Logo"
                       width={32}
                       height={32}
@@ -321,7 +321,7 @@ export default function Sidebar({
                 onClick={() => setSidebarOpen(true)}
               >
                 <Image
-                  src="/images/mahalab_logo.png"
+                  src="/images/izinlab_logo.png"
                   alt="IzinLab PASS Logo"
                   width={32}
                   height={32}
