@@ -4341,11 +4341,14 @@ export default function LandingPage() {
 
 
 
+
+
+
         </div>
 
 
 
-      </div>
+      
 
 
 
@@ -4353,6 +4356,7 @@ export default function LandingPage() {
 
 
 
+              </div>
       {/* 2. MAIN NAVBAR: DYNAMIC ISLAND WITH LIQUID GLASS */}
 
 
@@ -6857,14 +6861,15 @@ export default function LandingPage() {
 
 
 
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
 
 
-          <div className="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-950 rounded-3xl p-8 sm:p-12 text-white shadow-2xl border border-cyan-500/20 reveal-init">
+          <div className="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-950 rounded-3xl p-6 sm:p-10 lg:p-12 text-white shadow-2xl border border-cyan-500/20 reveal-init">
 
 
 
+            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
             <div className="max-w-2xl">
 
 
@@ -6909,6 +6914,16 @@ export default function LandingPage() {
 
 
 
+            </div>
+            <a
+              href="https://izinlab.unsmadiun.id"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shrink-0 w-[200px] sm:w-[220px] rounded-2xl overflow-hidden shadow-xl border border-amber-400/30 self-center lg:self-auto hover:scale-[1.02] transition-transform cursor-pointer block"
+              title="Buka https://izinlab.unsmadiun.id"
+            >
+              <img src="/images/qr-portal-izinlab.jpg?v=2" alt="QR Code Portal IzinLab - https://izinlab.unsmadiun.id" className="w-full h-auto object-contain" />
+            </a>
             </div>
 
 
@@ -7265,10 +7280,8 @@ export default function LandingPage() {
 
 
 
+        
         </div>
-
-
-
       </section>
 
 
@@ -11308,6 +11321,11 @@ export default function LandingPage() {
 
               {(() => {
                 const ROOM_PHOTOS: Record<string, string[]> = {
+  "L3R1 Kelas Umum": [
+    "/images/ruangan/l3r1-kelas-umum/1.jpg?v=2",
+    "/images/ruangan/l3r1-kelas-umum/2.jpg?v=2",
+    "/images/ruangan/l3r1-kelas-umum/3.jpg?v=2",
+  ],
   "L2R2 Lab Kom1 (Akutansi)": [
     "/images/ruangan/l2r2-lab-kom1/1.jpg",
     "/images/ruangan/l2r2-lab-kom1/2.jpg",
@@ -11384,11 +11402,7 @@ export default function LandingPage() {
                     "/images/ruangan/l2r3-ruang-kelas/2.jpg",
                     "/images/ruangan/l2r3-ruang-kelas/3.jpg",
                   ],
-                  "L3R1 Kelas Umum": [
-                    "/images/ruangan/l3r1-ruang-kelas/1.jpg",
-                    "/images/ruangan/l3r1-ruang-kelas/2.jpg",
-                    "/images/ruangan/l3r1-ruang-kelas/3.jpg",
-                  ],
+                  
                   "L3R2 Kelas Umum": [
                     "/images/ruangan/l3r2-kelas-umum/1.jpg",
                     "/images/ruangan/l3r2-kelas-umum/2.jpg",

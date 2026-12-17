@@ -22464,6 +22464,11 @@ Keterangan: Kunci telah diterima dan disimpan di lemari kunci Pos Satpam. Fasili
 
                   {(() => {
                     const ROOM_PHOTOS: Record<string, string[]> = {
+  "L3R1 Kelas Umum": [
+    "/images/ruangan/l3r1-kelas-umum/1.jpg?v=2",
+    "/images/ruangan/l3r1-kelas-umum/2.jpg?v=2",
+    "/images/ruangan/l3r1-kelas-umum/3.jpg?v=2",
+  ],
   "L2R2 Lab Kom1 (Akutansi)": [
     "/images/ruangan/l2r2-lab-kom1/1.jpg",
     "/images/ruangan/l2r2-lab-kom1/2.jpg",
@@ -22540,11 +22545,7 @@ Keterangan: Kunci telah diterima dan disimpan di lemari kunci Pos Satpam. Fasili
                         "/images/ruangan/l2r3-ruang-kelas/2.jpg",
                         "/images/ruangan/l2r3-ruang-kelas/3.jpg",
                       ],
-                      "L3R1 Kelas Umum": [
-                        "/images/ruangan/l3r1-ruang-kelas/1.jpg",
-                        "/images/ruangan/l3r1-ruang-kelas/2.jpg",
-                        "/images/ruangan/l3r1-ruang-kelas/3.jpg",
-                      ],
+                      
                       "L3R2 Kelas Umum": [
                         "/images/ruangan/l3r2-kelas-umum/1.jpg",
                         "/images/ruangan/l3r2-kelas-umum/2.jpg",
