@@ -1412,7 +1412,7 @@ export default function LandingPage() {
 
 
 
-    logo_url: "/images/izinlab_logo.png",
+    logo_url: "/images/izinlab_logo_i.png",
 
 
 
@@ -1604,7 +1604,7 @@ export default function LandingPage() {
 
 
 
-            logo_url: s.logoUrl || "/images/izinlab_logo.png",
+            logo_url: s.logoUrl || "/images/izinlab_logo_i.png",
 
 
 
@@ -4485,7 +4485,7 @@ export default function LandingPage() {
 
 
 
-                    src={portalSettings?.logo_url || "/images/izinlab_logo.png"}
+                    src={portalSettings?.logo_url || "/images/izinlab_logo_i.png"}
 
 
 
@@ -5185,7 +5185,7 @@ export default function LandingPage() {
 
 
 
-              src={portalSettings?.logo_url || "/images/izinlab_logo.png"}
+              src={portalSettings?.logo_url || "/images/izinlab_logo_i.png"}
 
 
 
@@ -11972,7 +11972,7 @@ export default function LandingPage() {
 
 
 
-                  src={portalSettings?.logo_url || "/images/izinlab_logo.png"}
+                  src={portalSettings?.logo_url || "/images/izinlab_logo_i.png"}
 
 
 
